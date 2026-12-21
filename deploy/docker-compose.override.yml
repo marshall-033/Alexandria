@@ -1,0 +1,24 @@
+# Подключается поверх основного compose — порт + окружение (как у клиента)
+services:
+  frontend:
+    ports:
+      - "${APP_PORT:-3080}:80"
+
+  backend:
+    environment:
+      SECRET_KEY: "${SECRET_KEY:-change-me-in-production}"
+      REQUIRE_SECURE_SECRET: "${REQUIRE_SECURE_SECRET:-true}"
+      MAPS_CATALOG_URL: "${MAPS_CATALOG_URL:-}"
+      UPDATE_CHANNEL_URL: "${UPDATE_CHANNEL_URL:-https://raw.githubusercontent.com/marshall-033/alexandria/main/version.json}"
+      UPDATE_GIT_URL: "${UPDATE_GIT_URL:-https://github.com/marshall-033/alexandria.git}"
+      UPDATE_GIT_TOKEN: "${UPDATE_GIT_TOKEN:-}"
+      UPDATE_GIT_REF: "${UPDATE_GIT_REF:-main}"
+      ENABLE_SELF_UPDATE: "${ENABLE_SELF_UPDATE:-false}"
+      INSTALL_ROOT: "${INSTALL_ROOT:-/install}"
+      INSTALL_HOST_PATH: "${INSTALL_HOST_PATH:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - uploads_data:/uploads
+      - ${INSTALL_HOST_PATH:?укажите INSTALL_HOST_PATH — папку установки на хосте}:/install
+      - /var/run/docker.sock:/var/run/docker.sock

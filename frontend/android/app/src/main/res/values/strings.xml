@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Alexandria</string>
+    <string name="title_activity_main">Alexandria</string>
+    <string name="package_name">pro.works.app</string>
+    <string name="custom_url_scheme">pro.works.app</string>
+</resources>

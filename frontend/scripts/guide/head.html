@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandria — руководство пользователя</title>
+<style>
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-400-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-400-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-500-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-500-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-600-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-600-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-700-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-700-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/Unbounded-500-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Unbounded'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/Unbounded-500-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Unbounded'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/Unbounded-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/Unbounded-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/Unbounded-700-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Unbounded'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/Unbounded-700-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Unbounded'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/Unbounded-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/Unbounded-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  --night: #0d1714;
+  --night-2: #13221d;
+  --night-3: #1b2e27;
+  --ink: #15201b;
+  --ink-2: #3b4842;
+  --muted: #6b7972;
+  --line: #dde4e0;
+  --paper: #ffffff;
+  --wash: #f4f7f5;
+  --brand: #0f766e;
+  --brand-2: #14a093;
+  --brand-soft: #e2f2ef;
+  --gold: #e9b911;
+  --gold-ink: #8a6a00;
+  --gold-soft: #fdf5d8;
+  --red: #c0392b;
+  --red-soft: #fdecea;
+  --blue: #2f6fd6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9eeeb; color: var(--ink); font: 14.5px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+.display { font-family: "Unbounded", "IBM Plex Sans", sans-serif; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+h2, h3, h4 { margin: 0; line-height: 1.25; }
+h3 { font-size: 17px; margin: 22px 0 8px; display: flex; align-items: center; gap: 10px; }
+h3::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--gold); }
+h4 { font-size: 14.5px; margin: 14px 0 6px; }
+.ui { font-weight: 600; background: var(--wash); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; white-space: nowrap; font-size: .94em; }
+.path { font-weight: 600; color: var(--brand); white-space: nowrap; }
+
+/* ===== листы ===== */
+.sheet { width: 210mm; margin: 18px auto; background: var(--paper); box-shadow: 0 6px 28px rgba(0,0,0,.12); }
+.content { padding: 14mm 15mm 12mm; }
+
+/* ===== обложка ===== */
+.cover {
+  height: 297mm; position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(900px 500px at 85% 8%, rgba(233,185,17,.20), transparent 60%),
+    radial-gradient(800px 700px at 0% 100%, rgba(20,160,147,.35), transparent 60%),
+    linear-gradient(170deg, #0b1411 0%, #10211b 60%, #0c1a16 100%);
+  padding: 20mm 18mm;
+}
+.cover::after { /* тонкая сетка */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 9mm 9mm;
+}
+.cover .logo { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.cover .logo svg { width: 44px; height: 44px; }
+.cover .logo span { font-family: "Unbounded", sans-serif; font-weight: 700; letter-spacing: .18em; color: var(--gold); font-size: 15px; }
+.cover .title { position: relative; z-index: 1; margin-top: 22mm; }
+.cover .eyebrow { display: inline-block; border: 1px solid rgba(233,185,17,.6); color: var(--gold); border-radius: 999px; padding: 3px 12px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.cover h1 { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 44px; line-height: 1.08; margin: 14px 0 14px; letter-spacing: -.01em; }
+.cover h1 em { font-style: normal; color: var(--gold); }
+.cover .sub { font-size: 17px; color: #c6dcd5; max-width: 140mm; line-height: 1.5; }
+.collage { position: absolute; left: 18mm; right: -30mm; bottom: 46mm; height: 108mm; z-index: 1; }
+.collage img { position: absolute; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.collage .a { width: 150mm; left: 0; top: 0; }
+.collage .b { width: 118mm; left: 76mm; top: 34mm; }
+.collage .c { width: 36mm; left: 52mm; top: 46mm; border-radius: 14px; border: 4px solid #22302b; }
+.cover .meta { position: absolute; left: 18mm; right: 18mm; bottom: 16mm; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10mm; border-top: 1px solid rgba(255,255,255,.18); padding-top: 6mm; font-size: 12px; color: #a9c2ba; }
+.cover .meta b { display: block; color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+
+/* ===== шапка главы ===== */
+.chapter {
+  position: relative; overflow: hidden; color: #fff; padding: 12mm 15mm 10mm;
+  background: radial-gradient(500px 260px at 100% 0%, rgba(233,185,17,.18), transparent 70%), linear-gradient(160deg, var(--night) 0%, var(--night-3) 100%);
+}
+.chapter .num { position: absolute; right: 12mm; top: -6mm; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 120px; color: rgba(233,185,17,.16); line-height: 1; }
+.chapter .k { color: var(--gold); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+.chapter h2 { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 27px; margin: 6px 0 8px; max-width: 140mm; position: relative; }
+.chapter .lead { color: #c8ddd6; font-size: 14.5px; max-width: 150mm; margin: 0; position: relative; }
+.chapter .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; position: relative; }
+.chapter .chips span { font-size: 11.5px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 2px 10px; color: #dfeee9; }
+
+/* ===== скриншоты с метками ===== */
+figure { margin: 10px 0 14px; break-inside: avoid; }
+.frame { position: relative; border-radius: 9px; overflow: hidden; border: 1px solid #c9d3ce; background: var(--night); }
+.frame img { display: block; width: 100%; }
+.frame .bar { height: 18px; background: #1f2b27; display: flex; align-items: center; gap: 5px; padding: 0 8px; }
+.frame .bar i { width: 7px; height: 7px; border-radius: 50%; background: #3c4a45; }
+.frame .bar i:nth-child(1) { background: #e35d4f; } .frame .bar i:nth-child(2) { background: #e9b911; } .frame .bar i:nth-child(3) { background: #3cb371; }
+.frame .bar u { text-decoration: none; margin-left: 10px; font-size: 9.5px; color: #8fa39b; letter-spacing: .02em; }
+.shotwrap { position: relative; }
+.m {
+  position: absolute; width: 19px; height: 19px; border-radius: 50%; transform: translate(-112%, -50%);
+  background: var(--gold); color: #111; font: 700 11px/19px "IBM Plex Sans", sans-serif; text-align: center;
+  box-shadow: 0 0 0 3px rgba(13,23,20,.85), 0 4px 10px rgba(0,0,0,.4);
+}
+.m.in { transform: translate(20%, -50%); }
+.m.up { transform: translate(-20%, -140%); }
+.m.r { transform: translate(15%, -50%); }
+.m.down { transform: translate(-20%, 45%); }
+.annot, .keep { break-inside: avoid; }
+figure.slim .frame { width: 74%; margin: 0 auto; }
+figure.slim figcaption { text-align: center; }
+.frame.crop img { object-fit: cover; object-position: top; }
+.statuses { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 10px 0 14px; font-size: 13px; }
+.statuses div { display: flex; gap: 8px; align-items: baseline; border-bottom: 1px dashed var(--line); padding: 4px 0; break-inside: avoid; }
+.statuses b { white-space: nowrap; }
+.statuses span { color: var(--ink-2); }
+.frame.doc { background: #fff; border-color: #d5ddd9; }
+.frame.doc img { height: 92mm; object-fit: contain; object-position: center top; background: #fff; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; align-items: start; }
+figure.narrow .frame { width: var(--w, 138mm) !important; margin: 0 auto; }
+.duo:has(> figure + figure) { align-items: start; }
+figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+figcaption b { color: var(--ink-2); }
+.legend { list-style: none; padding: 0; margin: 10px 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 13.2px; }
+.legend li { display: flex; gap: 9px; align-items: flex-start; margin: 0; break-inside: avoid; }
+.legend li b.n { flex: 0 0 20px; height: 20px; border-radius: 50%; background: var(--night); color: var(--gold); font-size: 11px; display: grid; place-items: center; margin-top: 1px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; align-items: center; }
+.duo.wide-left { grid-template-columns: 1.25fr 1fr; }
+
+/* ===== карточки ===== */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 16px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; background: linear-gradient(180deg, #fff, var(--wash)); break-inside: avoid; }
+.card .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--night); display: grid; place-items: center; margin-bottom: 8px; }
+.card .ic svg { width: 19px; height: 19px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card > b { display: block; font-size: 14px; margin-bottom: 3px; }
+.card > span { font-size: 12.8px; color: var(--ink-2); line-height: 1.45; display: block; }
+
+/* ===== путь статусов ===== */
+.pipe { display: flex; margin: 12px 0 6px; }
+.pipe div { flex: 1; position: relative; padding: 8px 6px 8px 16px; font-size: 11.5px; font-weight: 600; color: #fff; text-align: center; line-height: 1.25;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); margin-right: -5px; }
+.pipe div:first-child { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); padding-left: 8px; }
+.pipe small { display: block; font-weight: 400; opacity: .85; font-size: 10px; margin-top: 2px; }
+
+/* ===== шаги ===== */
+.steps { list-style: none; padding: 0; counter-reset: s; margin: 8px 0 14px; }
+.steps > li { counter-increment: s; position: relative; padding: 1px 0 9px 36px; margin: 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.steps > li::after { content: ""; position: absolute; left: 12px; top: 28px; bottom: 2px; width: 1px; background: var(--line); }
+.steps > li:last-child::after { display: none; }
+
+/* ===== подсказки ===== */
+.note { display: flex; gap: 11px; border-radius: 10px; padding: 10px 13px; margin: 10px 0 14px; font-size: 13.4px; break-inside: avoid; }
+.note svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.note p { margin: 0; }
+.note b.t { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.tip { background: var(--brand-soft); border: 1px solid #b8ddd7; } .tip svg { stroke: var(--brand); } .tip b.t { color: var(--brand); }
+.warn { background: var(--gold-soft); border: 1px solid #f0dc94; } .warn svg { stroke: var(--gold-ink); } .warn b.t { color: var(--gold-ink); }
+
+/* ===== таблицы ===== */
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 10px 0 16px; font-size: 13px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+th { background: var(--night); color: #e9f1ee; font-weight: 600; font-size: 12px; }
+tr { break-inside: avoid; }
+td.k { font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(even) td { background: #fafcfb; }
+.matrix { table-layout: fixed; font-size: 12px; }
+.matrix td, .matrix th { text-align: center; padding: 6px 3px; }
+.matrix th { font-size: 11px; line-height: 1.25; }
+.matrix td:first-child, .matrix th:first-child { text-align: left; padding-left: 10px; }
+.y { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 11px; font-weight: 700; }
+.p { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-ink); border: 1px solid #ecd27a; font-size: 10px; font-weight: 700; }
+.n { color: #b8c3be; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* ===== оглавление ===== */
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; margin-top: 8px; }
+.toc a { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.toc .tn { font-family: "Unbounded", sans-serif; font-weight: 700; color: var(--gold-ink); font-size: 15px; min-width: 26px; }
+.toc b { font-size: 14px; }
+.toc small { display: block; color: var(--muted); font-size: 12px; }
+.routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 14px; }
+.route { border-radius: 10px; padding: 12px 13px; background: var(--night); color: #dbe9e4; font-size: 12.8px; }
+.route b { color: var(--gold); display: block; font-size: 13.5px; margin-bottom: 4px; }
+
+.phone-row { display: grid; grid-template-columns: 52mm 52mm 1fr; gap: 8mm; align-items: start; }
+.phone { border-radius: 22px; border: 7px solid #1d2723; overflow: hidden; }
+.phone img { display: block; width: 100%; }
+
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 16px; }
+.faq div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+.faq b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+.faq span { font-size: 12.8px; color: var(--ink-2); }
+.gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10mm; font-size: 12.8px; }
+.gloss div { border-bottom: 1px dashed var(--line); padding: 4px 0; }
+.gloss b { color: var(--ink); }
+.end { margin-top: 14mm; text-align: center; color: var(--muted); font-size: 12px; }
+.end .display { color: var(--gold-ink); font-size: 13px; letter-spacing: .14em; }
+
+/* ===== панель веб-версии ===== */
+.webbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 18px; background: var(--night); color: #dbe9e4; font-size: 13px; }
+.webbar b { color: var(--gold); letter-spacing: .14em; font-family: "Unbounded", sans-serif; font-size: 12px; }
+.webbar span.a { display: flex; gap: 8px; }
+.webbar a, .webbar button { font: 600 13px "IBM Plex Sans", sans-serif; border-radius: 7px; padding: 6px 14px; cursor: pointer; text-decoration: none; }
+.webbar a { background: var(--gold); color: #111; border: 1px solid var(--gold); }
+.webbar button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+@media print { .webbar { display: none; } }
+html.part-cover .webbar, html.part-body .webbar { display: none; }
+/* ===== печать и режимы ===== */
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .sheet { margin: 0; box-shadow: none; width: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chapter-sheet { break-before: page; }
+}
+html.part-cover .sheet:not(.cover-sheet) { display: none; }
+html.part-body .cover-sheet { display: none; }
+html.part-body .content { padding-top: 0; }
+@media screen and (max-width: 820px) {
+  .sheet { width: auto; margin: 0 0 10px; }
+  .content { padding: 18px 16px; }
+  .cover { height: auto; min-height: 640px; }
+  .collage { display: none; }
+  .cover .meta { position: static; margin-top: 30px; grid-template-columns: 1fr; gap: 10px; }
+  .duo, .duo.wide-left, .cards, .cards.two, .legend, .routes, .toc, .faq, .gloss, .phone-row { grid-template-columns: 1fr; }
+}
+
+html.part-body { }
+@media print {
+  html.part-body .sheet { break-before: auto; }
+  html.part-body .sheet.chapter-sheet, html.part-body .sheet:first-of-type { break-before: page; }
+  html.part-body .content { padding: 6mm 0 0; }
+  html.part-body .sheet:not(.chapter-sheet) > .content { padding-top: 2mm; }
+  html.part-body .content > figure .frame { width: 164mm; margin: 0 auto; }
+  html.part-body .content > figure figcaption { width: 164mm; margin-left: auto; margin-right: auto; }
+  html.part-body .chapter { break-after: avoid; }
+  html.part-body h3 { break-after: avoid; }
+  html.part-body .legend, html.part-body .cards, html.part-body .note, html.part-body .steps > li, html.part-body .faq div { break-inside: avoid; }
+  html.part-body .chapter { border-radius: 14px; }
+  html.part-body .content > .chapter { margin: 0 0 7mm !important; }
+}
+</style>

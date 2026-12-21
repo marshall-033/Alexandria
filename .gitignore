@@ -1,0 +1,26 @@
+uploads/
+*.pyc
+__pycache__/
+node_modules/
+dist/
+.venv/
+.venv-pdf/
+venv/
+.env
+deploy/.env
+deploy/deploy.env
+deploy/client/.env
+deploy/client/.env.generated
+deploy/client/.env.local-channel
+.DS_Store
+*.sock
+.jdks/
+
+# Сборки и личные файлы — не для репозитория
+releases/
+*.apk
+.venv*/
+.cursor/
+.cursorignore
+promo/
+frontend/android/app/src/main/assets/public/

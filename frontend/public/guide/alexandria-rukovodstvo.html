@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexandria — руководство пользователя</title>
+<style>
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-400-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-400-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-500-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-500-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-600-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-600-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-700-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-700-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/IBMPlexSans-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/Unbounded-500-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Unbounded'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/Unbounded-500-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Unbounded'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/Unbounded-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-weight: 500; font-style: normal; font-display: block; src: url(fonts/Unbounded-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Unbounded'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/Unbounded-700-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: 'Unbounded'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/Unbounded-700-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Unbounded'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/Unbounded-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Unbounded'; font-weight: 700; font-style: normal; font-display: block; src: url(fonts/Unbounded-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root {
+  --night: #0d1714;
+  --night-2: #13221d;
+  --night-3: #1b2e27;
+  --ink: #15201b;
+  --ink-2: #3b4842;
+  --muted: #6b7972;
+  --line: #dde4e0;
+  --paper: #ffffff;
+  --wash: #f4f7f5;
+  --brand: #0f766e;
+  --brand-2: #14a093;
+  --brand-soft: #e2f2ef;
+  --gold: #e9b911;
+  --gold-ink: #8a6a00;
+  --gold-soft: #fdf5d8;
+  --red: #c0392b;
+  --red-soft: #fdecea;
+  --blue: #2f6fd6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9eeeb; color: var(--ink); font: 14.5px/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+.display { font-family: "Unbounded", "IBM Plex Sans", sans-serif; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+h2, h3, h4 { margin: 0; line-height: 1.25; }
+h3 { font-size: 17px; margin: 22px 0 8px; display: flex; align-items: center; gap: 10px; }
+h3::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--gold); }
+h4 { font-size: 14.5px; margin: 14px 0 6px; }
+.ui { font-weight: 600; background: var(--wash); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; white-space: nowrap; font-size: .94em; }
+.path { font-weight: 600; color: var(--brand); white-space: nowrap; }
+
+/* ===== листы ===== */
+.sheet { width: 210mm; margin: 18px auto; background: var(--paper); box-shadow: 0 6px 28px rgba(0,0,0,.12); }
+.content { padding: 14mm 15mm 12mm; }
+
+/* ===== обложка ===== */
+.cover {
+  height: 297mm; position: relative; overflow: hidden; color: #fff;
+  background:
+    radial-gradient(900px 500px at 85% 8%, rgba(233,185,17,.20), transparent 60%),
+    radial-gradient(800px 700px at 0% 100%, rgba(20,160,147,.35), transparent 60%),
+    linear-gradient(170deg, #0b1411 0%, #10211b 60%, #0c1a16 100%);
+  padding: 20mm 18mm;
+}
+.cover::after { /* тонкая сетка */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 9mm 9mm;
+}
+.cover .logo { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.cover .logo svg { width: 44px; height: 44px; }
+.cover .logo span { font-family: "Unbounded", sans-serif; font-weight: 700; letter-spacing: .18em; color: var(--gold); font-size: 15px; }
+.cover .title { position: relative; z-index: 1; margin-top: 22mm; }
+.cover .eyebrow { display: inline-block; border: 1px solid rgba(233,185,17,.6); color: var(--gold); border-radius: 999px; padding: 3px 12px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.cover h1 { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 44px; line-height: 1.08; margin: 14px 0 14px; letter-spacing: -.01em; }
+.cover h1 em { font-style: normal; color: var(--gold); }
+.cover .sub { font-size: 17px; color: #c6dcd5; max-width: 140mm; line-height: 1.5; }
+.collage { position: absolute; left: 18mm; right: -30mm; bottom: 46mm; height: 108mm; z-index: 1; }
+.collage img { position: absolute; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); box-shadow: 0 30px 70px rgba(0,0,0,.55); }
+.collage .a { width: 150mm; left: 0; top: 0; }
+.collage .b { width: 118mm; left: 76mm; top: 34mm; }
+.collage .c { width: 36mm; left: 52mm; top: 46mm; border-radius: 14px; border: 4px solid #22302b; }
+.cover .meta { position: absolute; left: 18mm; right: 18mm; bottom: 16mm; z-index: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10mm; border-top: 1px solid rgba(255,255,255,.18); padding-top: 6mm; font-size: 12px; color: #a9c2ba; }
+.cover .meta b { display: block; color: #fff; font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+
+/* ===== шапка главы ===== */
+.chapter {
+  position: relative; overflow: hidden; color: #fff; padding: 12mm 15mm 10mm;
+  background: radial-gradient(500px 260px at 100% 0%, rgba(233,185,17,.18), transparent 70%), linear-gradient(160deg, var(--night) 0%, var(--night-3) 100%);
+}
+.chapter .num { position: absolute; right: 12mm; top: -6mm; font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 120px; color: rgba(233,185,17,.16); line-height: 1; }
+.chapter .k { color: var(--gold); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; }
+.chapter h2 { font-family: "Unbounded", sans-serif; font-weight: 700; font-size: 27px; margin: 6px 0 8px; max-width: 140mm; position: relative; }
+.chapter .lead { color: #c8ddd6; font-size: 14.5px; max-width: 150mm; margin: 0; position: relative; }
+.chapter .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; position: relative; }
+.chapter .chips span { font-size: 11.5px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; padding: 2px 10px; color: #dfeee9; }
+
+/* ===== скриншоты с метками ===== */
+figure { margin: 10px 0 14px; break-inside: avoid; }
+.frame { position: relative; border-radius: 9px; overflow: hidden; border: 1px solid #c9d3ce; background: var(--night); }
+.frame img { display: block; width: 100%; }
+.frame .bar { height: 18px; background: #1f2b27; display: flex; align-items: center; gap: 5px; padding: 0 8px; }
+.frame .bar i { width: 7px; height: 7px; border-radius: 50%; background: #3c4a45; }
+.frame .bar i:nth-child(1) { background: #e35d4f; } .frame .bar i:nth-child(2) { background: #e9b911; } .frame .bar i:nth-child(3) { background: #3cb371; }
+.frame .bar u { text-decoration: none; margin-left: 10px; font-size: 9.5px; color: #8fa39b; letter-spacing: .02em; }
+.shotwrap { position: relative; }
+.m {
+  position: absolute; width: 19px; height: 19px; border-radius: 50%; transform: translate(-112%, -50%);
+  background: var(--gold); color: #111; font: 700 11px/19px "IBM Plex Sans", sans-serif; text-align: center;
+  box-shadow: 0 0 0 3px rgba(13,23,20,.85), 0 4px 10px rgba(0,0,0,.4);
+}
+.m.in { transform: translate(20%, -50%); }
+.m.up { transform: translate(-20%, -140%); }
+.m.r { transform: translate(15%, -50%); }
+.m.down { transform: translate(-20%, 45%); }
+.annot, .keep { break-inside: avoid; }
+figure.slim .frame { width: 74%; margin: 0 auto; }
+figure.slim figcaption { text-align: center; }
+.frame.crop img { object-fit: cover; object-position: top; }
+.statuses { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 10px 0 14px; font-size: 13px; }
+.statuses div { display: flex; gap: 8px; align-items: baseline; border-bottom: 1px dashed var(--line); padding: 4px 0; break-inside: avoid; }
+.statuses b { white-space: nowrap; }
+.statuses span { color: var(--ink-2); }
+.frame.doc { background: #fff; border-color: #d5ddd9; }
+.frame.doc img { height: 92mm; object-fit: contain; object-position: center top; background: #fff; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; align-items: start; }
+figure.narrow .frame { width: var(--w, 138mm) !important; margin: 0 auto; }
+.duo:has(> figure + figure) { align-items: start; }
+figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+figcaption b { color: var(--ink-2); }
+.legend { list-style: none; padding: 0; margin: 10px 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; font-size: 13.2px; }
+.legend li { display: flex; gap: 9px; align-items: flex-start; margin: 0; break-inside: avoid; }
+.legend li b.n { flex: 0 0 20px; height: 20px; border-radius: 50%; background: var(--night); color: var(--gold); font-size: 11px; display: grid; place-items: center; margin-top: 1px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; align-items: center; }
+.duo.wide-left { grid-template-columns: 1.25fr 1fr; }
+
+/* ===== карточки ===== */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 16px; }
+.cards.two { grid-template-columns: 1fr 1fr; }
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; background: linear-gradient(180deg, #fff, var(--wash)); break-inside: avoid; }
+.card .ic { width: 34px; height: 34px; border-radius: 9px; background: var(--night); display: grid; place-items: center; margin-bottom: 8px; }
+.card .ic svg { width: 19px; height: 19px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.card > b { display: block; font-size: 14px; margin-bottom: 3px; }
+.card > span { font-size: 12.8px; color: var(--ink-2); line-height: 1.45; display: block; }
+
+/* ===== путь статусов ===== */
+.pipe { display: flex; margin: 12px 0 6px; }
+.pipe div { flex: 1; position: relative; padding: 8px 6px 8px 16px; font-size: 11.5px; font-weight: 600; color: #fff; text-align: center; line-height: 1.25;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%, 9px 50%); margin-right: -5px; }
+.pipe div:first-child { clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%); padding-left: 8px; }
+.pipe small { display: block; font-weight: 400; opacity: .85; font-size: 10px; margin-top: 2px; }
+
+/* ===== шаги ===== */
+.steps { list-style: none; padding: 0; counter-reset: s; margin: 8px 0 14px; }
+.steps > li { counter-increment: s; position: relative; padding: 1px 0 9px 36px; margin: 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 25px; height: 25px; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.steps > li::after { content: ""; position: absolute; left: 12px; top: 28px; bottom: 2px; width: 1px; background: var(--line); }
+.steps > li:last-child::after { display: none; }
+
+/* ===== подсказки ===== */
+.note { display: flex; gap: 11px; border-radius: 10px; padding: 10px 13px; margin: 10px 0 14px; font-size: 13.4px; break-inside: avoid; }
+.note svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 1px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.note p { margin: 0; }
+.note b.t { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.tip { background: var(--brand-soft); border: 1px solid #b8ddd7; } .tip svg { stroke: var(--brand); } .tip b.t { color: var(--brand); }
+.warn { background: var(--gold-soft); border: 1px solid #f0dc94; } .warn svg { stroke: var(--gold-ink); } .warn b.t { color: var(--gold-ink); }
+
+/* ===== таблицы ===== */
+table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 10px 0 16px; font-size: 13px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+th, td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: none; }
+th { background: var(--night); color: #e9f1ee; font-weight: 600; font-size: 12px; }
+tr { break-inside: avoid; }
+td.k { font-weight: 600; white-space: nowrap; }
+tbody tr:nth-child(even) td { background: #fafcfb; }
+.matrix { table-layout: fixed; font-size: 12px; }
+.matrix td, .matrix th { text-align: center; padding: 6px 3px; }
+.matrix th { font-size: 11px; line-height: 1.25; }
+.matrix td:first-child, .matrix th:first-child { text-align: left; padding-left: 10px; }
+.y { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 11px; font-weight: 700; }
+.p { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-ink); border: 1px solid #ecd27a; font-size: 10px; font-weight: 700; }
+.n { color: #b8c3be; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* ===== оглавление ===== */
+.toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10mm; margin-top: 8px; }
+.toc a { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.toc .tn { font-family: "Unbounded", sans-serif; font-weight: 700; color: var(--gold-ink); font-size: 15px; min-width: 26px; }
+.toc b { font-size: 14px; }
+.toc small { display: block; color: var(--muted); font-size: 12px; }
+.routes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 14px; }
+.route { border-radius: 10px; padding: 12px 13px; background: var(--night); color: #dbe9e4; font-size: 12.8px; }
+.route b { color: var(--gold); display: block; font-size: 13.5px; margin-bottom: 4px; }
+
+.phone-row { display: grid; grid-template-columns: 52mm 52mm 1fr; gap: 8mm; align-items: start; }
+.phone { border-radius: 22px; border: 7px solid #1d2723; overflow: hidden; }
+.phone img { display: block; width: 100%; }
+
+.faq { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 16px; }
+.faq div { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; break-inside: avoid; }
+.faq b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+.faq span { font-size: 12.8px; color: var(--ink-2); }
+.gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10mm; font-size: 12.8px; }
+.gloss div { border-bottom: 1px dashed var(--line); padding: 4px 0; }
+.gloss b { color: var(--ink); }
+.end { margin-top: 14mm; text-align: center; color: var(--muted); font-size: 12px; }
+.end .display { color: var(--gold-ink); font-size: 13px; letter-spacing: .14em; }
+
+/* ===== панель веб-версии ===== */
+.webbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 18px; background: var(--night); color: #dbe9e4; font-size: 13px; }
+.webbar b { color: var(--gold); letter-spacing: .14em; font-family: "Unbounded", sans-serif; font-size: 12px; }
+.webbar span.a { display: flex; gap: 8px; }
+.webbar a, .webbar button { font: 600 13px "IBM Plex Sans", sans-serif; border-radius: 7px; padding: 6px 14px; cursor: pointer; text-decoration: none; }
+.webbar a { background: var(--gold); color: #111; border: 1px solid var(--gold); }
+.webbar button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.35); }
+@media print { .webbar { display: none; } }
+html.part-cover .webbar, html.part-body .webbar { display: none; }
+/* ===== печать и режимы ===== */
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .sheet { margin: 0; box-shadow: none; width: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .chapter-sheet { break-before: page; }
+}
+html.part-cover .sheet:not(.cover-sheet) { display: none; }
+html.part-body .cover-sheet { display: none; }
+html.part-body .content { padding-top: 0; }
+@media screen and (max-width: 820px) {
+  .sheet { width: auto; margin: 0 0 10px; }
+  .content { padding: 18px 16px; }
+  .cover { height: auto; min-height: 640px; }
+  .collage { display: none; }
+  .cover .meta { position: static; margin-top: 30px; grid-template-columns: 1fr; gap: 10px; }
+  .duo, .duo.wide-left, .cards, .cards.two, .legend, .routes, .toc, .faq, .gloss, .phone-row { grid-template-columns: 1fr; }
+}
+
+html.part-body { }
+@media print {
+  html.part-body .sheet { break-before: auto; }
+  html.part-body .sheet.chapter-sheet, html.part-body .sheet:first-of-type { break-before: page; }
+  html.part-body .content { padding: 6mm 0 0; }
+  html.part-body .sheet:not(.chapter-sheet) > .content { padding-top: 2mm; }
+  html.part-body .content > figure .frame { width: 164mm; margin: 0 auto; }
+  html.part-body .content > figure figcaption { width: 164mm; margin-left: auto; margin-right: auto; }
+  html.part-body .chapter { break-after: avoid; }
+  html.part-body h3 { break-after: avoid; }
+  html.part-body .legend, html.part-body .cards, html.part-body .note, html.part-body .steps > li, html.part-body .faq div { break-inside: avoid; }
+  html.part-body .chapter { border-radius: 14px; }
+  html.part-body .content > .chapter { margin: 0 0 7mm !important; }
+}
+</style>
+<script>
+  var part = new URLSearchParams(location.search).get('part');
+  if (part) document.documentElement.classList.add('part-' + part);
+</script>
+<style>
+.author { display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: center; margin-top: 10mm; padding: 6mm 7mm; border-radius: 14px; background: var(--wash); border: 1px solid var(--line); font-size: 13px; }
+.author-links { display: flex; flex-direction: column; gap: 6px; }
+.author-links a { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--gold); color: #111; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.author-links a + a { background: transparent; color: inherit; border: 1px solid var(--line); }
+@media screen and (max-width: 820px) { .author { grid-template-columns: 1fr; } figure.narrow .frame { width: auto !important; } }
+</style>
+</head>
+<body>
+<div class="webbar"><span><b>ALEXANDRIA</b> &nbsp;Руководство пользователя</span>
+  <span class="a"><a href="alexandria-rukovodstvo.pdf" download="Alexandria-rukovodstvo.pdf">Скачать PDF</a><button type="button" onclick="window.print()">Печать</button></span></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h4l6-6M11 12l6 6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+  <symbol id="i-tip" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-net" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 22 19"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+</svg>
+
+<!-- =============================== ОБЛОЖКА =============================== -->
+<section class="sheet cover-sheet">
+  <div class="cover">
+    <div class="logo">
+      <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#e9b911" stroke-width="2"/><path d="M20 36h8l-1.5-16h-5z" fill="#e9b911"/><path d="M19 20h10l-1-3h-8zM22 17h4v-3h-4z" fill="#e9b911"/><path d="M26 15l9-4M26 16.5l9 1.5" stroke="#e9b911" stroke-width="1.4" stroke-linecap="round" opacity=".7"/><path d="M14 36h20" stroke="#e9b911" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>ALEXANDRIA</span>
+    </div>
+    <div class="title">
+      <span class="eyebrow">Руководство пользователя · версия 1.0</span>
+      <h1>Программа для<br>электромонтажа<br><em>и слаботочки</em></h1>
+      <p class="sub">План объекта, расчёт, сметы, документы, РД по ГОСТ, монтаж и команда — в одном месте. Где что лежит и что нажимать.</p>
+    </div>
+    <div class="collage">
+      <img class="a" src="img/07-plan.jpg" alt="">
+      <img class="b" src="img/15-gost-eom.jpg" alt="">
+      <img class="c" src="img/34-mobile-plan.jpg" alt="">
+    </div>
+    <div class="meta">
+      <div><b>Для кого</b>Директор, менеджер, сметчик, проектировщик, монтажник</div>
+      <div><b>Что внутри</b>18 глав, пошаговые инструкции и разметка экранов</div>
+      <div><b>Январь 2027</b>Alexandria 1.0</div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== С ЧЕГО НАЧАТЬ =============================== -->
+<section class="sheet">
+  <div class="content">
+    <div class="chapter" style="margin:-14mm -15mm 8mm">
+      <div class="k">Перед началом</div>
+      <h2>Как читать это руководство</h2>
+      <p class="lead">Впервые видите Alexandria — прочитайте главы 1–4, это 10 минут. Дальше открывайте то, что относится к вашей работе.</p>
+    </div>
+    <div class="routes">
+      <div class="route"><b>Директор и менеджер</b>Главы 4–8 и 11–15: объекты, документы, клиенты, команда, настройки.</div>
+      <div class="route"><b>Сметчик и проектировщик</b>Главы 6–10 и 12: план, расчёт, смета, РД по ГОСТ, шкафы, каталог.</div>
+      <div class="route"><b>Монтажник</b>Глава 16 — всё, что нужно на объекте, и глава 17 про телефон.</div>
+    </div>
+    <div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Как читать картинки</b>Жёлтые кружки с цифрами на скриншотах — это подсказки: под картинкой тот же номер объясняет, что это за кнопка.
+      Кнопки в тексте выглядят так: <span class="ui">Пересчитать</span>, путь по меню — так: <span class="path">Настройки → Компания</span>.</p></div>
+
+    <h3>Содержание</h3>
+    <div class="toc">
+      <a href="#ch1"><span class="tn">01</span><span><b>Что такое Alexandria</b><small>Идея и путь объекта</small></span></a>
+      <a href="#ch10"><span class="tn">10</span><span><b>Сетевые объекты и шкафы</b><small>СКС, Wi-Fi, видео, СКУД, шкафы</small></span></a>
+      <a href="#ch2"><span class="tn">02</span><span><b>Вход и устройство экрана</b><small>Пароль, меню, рабочая область</small></span></a>
+      <a href="#ch11"><span class="tn">11</span><span><b>Покрытие на карте</b><small>Дома, статусы, карточка дома</small></span></a>
+      <a href="#ch3"><span class="tn">03</span><span><b>Роли: кто что видит</b><small>Права сотрудников</small></span></a>
+      <a href="#ch12"><span class="tn">12</span><span><b>Каталог, прайс, поставщики</b><small>Цены, нормы, автообновление</small></span></a>
+      <a href="#ch4"><span class="tn">04</span><span><b>Панель управления</b><small>Сводка и задачи</small></span></a>
+      <a href="#ch13"><span class="tn">13</span><span><b>Клиенты и чаты</b><small>Заказчики и переписка</small></span></a>
+      <a href="#ch5"><span class="tn">05</span><span><b>Объекты: список и создание</b><small>Список, создание, статусы</small></span></a>
+      <a href="#ch14"><span class="tn">14</span><span><b>Сотрудники и роли</b><small>Учётки, роли, пароли</small></span></a>
+      <a href="#ch6"><span class="tn">06</span><span><b>Карточка объекта</b><small>Комнаты, щиток, кабели, смета</small></span></a>
+      <a href="#ch15"><span class="tn">15</span><span><b>Настройки</b><small>Компания, смета, обновления</small></span></a>
+      <a href="#ch7"><span class="tn">07</span><span><b>План объекта</b><small>Помещения, точки, трассы, этажи</small></span></a>
+      <a href="#ch16"><span class="tn">16</span><span><b>Памятка монтажнику</b><small>Объект, схемы, фотоотчёт</small></span></a>
+      <a href="#ch8"><span class="tn">08</span><span><b>Документы и схемы</b><small>КП, договор, акт, схемы</small></span></a>
+      <a href="#ch17"><span class="tn">17</span><span><b>Телефон</b><small>План на объекте, меню, вход</small></span></a>
+      <a href="#ch9"><span class="tn">09</span><span><b>Рабочая документация по ГОСТ</b><small>Комплекты ЭОМ и СС, PDF и DXF</small></span></a>
+      <a href="#ch18"><span class="tn">18</span><span><b>Вопросы и словарь</b><small>Если что-то не получается</small></span></a>
+    </div>
+  </div>
+</section>
+<section class="sheet chapter-sheet" id="ch1">
+  <div class="chapter"><div class="num">01</div><div class="k">Глава 1</div><h2>Что такое Alexandria</h2>
+    <p class="lead">Рабочая программа электромонтажной и слаботочной компании. В ней ведут объект от первого замера до подписанного акта и комплекта рабочей документации.</p></div>
+  <div class="content">
+<div class="cards"><div class="card"><div class="ic"><svg><use href="#i-house"/></svg></div><b>План объекта</b><span>Рисуете помещения и ставите точки на стены — программа сама прокладывает трассы, ставит коробки и считает кабель.</span></div><div class="card"><div class="ic"><svg><use href="#i-calc"/></svg></div><b>Считает за вас</b><span>Щит, автоматы, УЗО, кабель, расходники, работы и смета — по точкам и длинам с плана.</span></div><div class="card"><div class="ic"><svg><use href="#i-doc"/></svg></div><b>Документы</b><span>КП, смета, договор, акт — PDF с вашими реквизитами за пару секунд.</span></div><div class="card"><div class="ic"><svg><use href="#i-box"/></svg></div><b>РД по ГОСТ</b><span>Комплекты ЭОМ и сетей связи: PDF для печати и DXF для AutoCAD, каждый лист на своей вкладке.</span></div><div class="card"><div class="ic"><svg><use href="#i-flow"/></svg></div><b>Ведёт по этапам</b><span>Статус, менеджер, бригада, задачи со сроками и фотоотчёт по точкам.</span></div><div class="card"><div class="ic"><svg><use href="#i-lock"/></svg></div><b>Доступ по ролям</b><span>Монтажник не видит цен, бухгалтер не правит расчёт, у каждого свои права.</span></div></div>
+    <h3>Путь объекта</h3>
+    <p>Почти вся работа — это движение объекта по этапам. Этап называется <b>статусом</b>.</p>
+    <div class="pipe">
+      <div style="background:#6b7972">Черновик<small>замер, расчёт</small></div>
+      <div style="background:#58706a">Смета<small>согласуем</small></div>
+      <div style="background:#2f6f8a">Документы<small>договор</small></div>
+      <div style="background:#3a5fa8">В ожидании<small>подписано</small></div>
+      <div style="background:#c08a00">В работе<small>монтаж</small></div>
+      <div style="background:#b0631e">Проверка<small>приёмка</small></div>
+      <div style="background:#0f766e">Завершён<small>готово</small></div>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted)">Подробно о каждом статусе — в главе 5.</p>
+    <h3>Где работает программа</h3>
+    <div class="duo wide-left">
+      <div>
+        <p>Alexandria — свободная программа с открытым кодом. Она стоит <b>на сервере вашей компании</b>: клиенты, сметы и чертежи остаются у вас.
+          Открывается в любом браузере — Chrome, Edge, Safari, Яндекс — по адресу, который выдал руководитель. На телефоне — тоже в браузере.</p>
+        <div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Ничего не нужно устанавливать</b>Если адрес не открывается — проверьте, что вы в сети офиса или подключены к ней через VPN.</p></div>
+      </div>
+      <figure class=""><div class="frame"><div class="bar"><i></i><i></i><i></i><u>alexandria · вход</u></div><img src="img/01-login.jpg" alt=""></div><figcaption><b>Экран входа.</b> Название и логотип — вашей компании.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch2">
+  <div class="chapter"><div class="num">02</div><div class="k">Глава 2</div><h2>Вход и устройство экрана</h2>
+    <p class="lead">Логин и стартовый пароль выдаёт директор или системный администратор. При первом входе вы придумаете свой пароль.</p></div>
+  <div class="content">
+<div class="duo">
+      <div>
+        <h3 style="margin-top:0">Первый вход</h3>
+        <ol class="steps"><li>Откройте адрес программы в браузере.</li><li>Введите <span class="ui">Логин</span> и <span class="ui">Пароль</span>, нажмите <span class="ui">Войти</span>.</li><li>Задайте свой пароль: от 8 символов, с заглавной буквой, цифрой и спецсимволом — например <span class="ui">Монтаж-2026!</span></li><li>Новичку программа коротко покажет, где что лежит. Подсказки можно пропустить и вернуться к ним в «Помощи».</li></ol>
+      </div>
+      <div>
+        <div class="note warn"><svg><use href="#i-warn"/></svg><p><b class="t">Несколько ошибок подряд</b>Вход ненадолго блокируется — подождите минуту. Забыли пароль — попросите директора задать новый.</p></div>
+        <div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Пароль по сроку</b>Если в компании включена регулярная смена пароля, программа сама попросит новый, когда срок выйдет. Повторить старый нельзя.</p></div>
+      </div>
+    </div>
+    <h3>Из чего состоит экран</h3>
+    <div class="annot"><figure class="narrow" style="--w:128mm"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Панель управления</u></div><div class="shotwrap"><img src="img/02-dashboard.jpg" alt=""><i class="m" style="left:0.83%;top:12.04%">1</i><i class="m" style="left:18.06%;top:3.11%">2</i><i class="m" style="left:85.56%;top:23.05%">3</i><i class="m" style="left:18.06%;top:10.44%">4</i><i class="m" style="left:90.32%;top:43.15%">5</i><i class="m" style="left:0.83%;top:79.35%">6</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Меню разделов.</b> Всегда слева, активный раздел подсвечен.</span></li><li><b class="n">2</b><span><b>Рабочая область</b> выбранного раздела.</span></li><li><b class="n">3</b><span><b>Кнопки действий</b> раздела — обычно справа вверху.</span></li><li><b class="n">4</b><span><b>Счётчики</b> по содержимому раздела.</span></li><li><b class="n">5</b><span><b>Быстрые действия</b> прямо в строке списка.</span></li><li><b class="n">6</b><span><b>Ваше имя, роль, выход</b> и версия программы.</span></li></ul></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Разделы меню</h3>
+    <table><thead><tr><th style="width:52mm">Пункт меню</th><th>Что там</th><th style="width:16mm">Глава</th></tr></thead><tbody><tr><td class="k">Панель управления</td><td>Сводка по объектам и ваши задачи на сегодня.</td><td>4</td></tr><tr><td class="k">Объекты</td><td>Все объекты компании и карта покрытия.</td><td>5–11</td></tr><tr><td class="k">Чаты</td><td>Переписка команды; цифра рядом — непрочитанные.</td><td>13</td></tr><tr><td class="k">Клиенты</td><td>База заказчиков.</td><td>13</td></tr><tr><td class="k">Каталог материалов</td><td>Материалы и оборудование с ценами.</td><td>12</td></tr><tr><td class="k">Прайс работ</td><td>Стоимость монтажных работ для смет.</td><td>12</td></tr><tr><td class="k">Справочник</td><td>Короткие статьи по нормам монтажа.</td><td>12</td></tr><tr><td class="k">Сотрудники</td><td>Учётные записи команды и роли с правами.</td><td>14</td></tr><tr><td class="k">Настройки</td><td>Профиль, компания, смета, поставщики, сроки, обновления, помощь.</td><td>15</td></tr></tbody></table><div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Нет какого-то пункта?</b>Значит, вашей роли он не нужен. Это нормально — о ролях в главе 3.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch3">
+  <div class="chapter"><div class="num">03</div><div class="k">Глава 3</div><h2>Роли: кто что видит</h2>
+    <p class="lead">У каждого сотрудника есть роль — набор прав. Она решает, какие разделы видны, показываются ли цены и что можно менять.</p></div>
+  <div class="content">
+<table><thead><tr><th>Роль</th><th>Все объекты</th><th>Создавать и считать</th><th>Цены</th><th>Документы</th><th>Удалять</th><th>Править каталог</th><th>Сотрудники</th></tr></thead><tbody><tr><td class="k">Директор</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td class="k">Менеджер</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr><tr><td class="k">Сметчик / инженер</td><td>✓</td><td>½</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr><tr><td class="k">Бухгалтер</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr><tr><td class="k">Наблюдатель</td><td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td class="k">Монтажник</td><td>½</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td class="k">Сист. администратор</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr></tbody></table>
+    <p style="font-size:12.5px;color:var(--muted)">✓ можно &nbsp; ½ частично: сметчик считает, но не создаёт объекты; монтажник видит только свои объекты &nbsp; — нельзя</p>
+    <div class="cards two"><div class="card"><div class="ic"><svg><use href="#i-users"/></svg></div><b>Свои роли</b><span>Директор собирает роль под задачу, например «Бригадир сетевиков», — права включаются галочками (глава 14).</span></div><div class="card"><div class="ic"><svg><use href="#i-net"/></svg></div><b>Направление</b><span>Роль можно ограничить: только электромонтаж или только сети — объекты другого направления не будут видны.</span></div><div class="card"><div class="ic"><svg><use href="#i-lock"/></svg></div><b>Защита от ошибок</b><span>Нельзя выдать право, которого нет у вас самих, и нельзя поменять свою собственную роль.</span></div><div class="card"><div class="ic"><svg><use href="#i-house"/></svg></div><b>Бригада объекта</b><span>Монтажник видит объект, только если менеджер включил его в бригаду (глава 6).</span></div></div><div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Не видите кнопку из руководства?</b>Скорее всего, у вашей роли нет этого права. Обратитесь к директору — он добавит галочку.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch4">
+  <div class="chapter"><div class="num">04</div><div class="k">Глава 4</div><h2>Панель управления</h2>
+    <p class="lead">Стартовая страница: сколько объектов в работе и — главное — какие задачи горят.</p></div>
+  <div class="content">
+<div class="annot"><figure class="narrow" style="--w:128mm"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Панель управления</u></div><div class="shotwrap"><img src="img/02-dashboard.jpg" alt=""><i class="m" style="left:18.06%;top:10.44%">1</i><i class="m" style="left:85.56%;top:23.05%">2</i><i class="m" style="left:90.32%;top:43.15%">3</i><i class="m" style="left:0.83%;top:79.35%">4</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Сводка:</b> всего объектов, в работе, клиентов, завершено на сумму.</span></li><li><b class="n">2</b><span><span class="ui">Назначить задачу</span> — себе или коллеге, со сроком.</span></li><li><b class="n">3</b><span><span class="ui">Готово</span> закрывает задачу. Рядом можно сдвинуть срок.</span></li><li><b class="n">4</b><span><b>Версия программы</b> — пригодится, если пишете разработчику.</span></li></ul></div>
+    <h3>Откуда берутся задачи</h3>
+    <div class="cards two"><div class="card"><div class="ic"><svg><use href="#i-cal"/></svg></div><b>Сами</b><span>Объект перешёл на новый этап — ответственный получает задачу со сроком из <span class="path">Настройки → Сроки этапов</span>. Начинайте утро с панели: просроченное — наверху.</span></div><div class="card"><div class="ic"><svg><use href="#i-users"/></svg></div><b>Вручную</b><span>Кнопка <span class="ui">Назначить задачу</span>: что сделать, кому, к какому объекту (можно без объекта) и к какому сроку.</span></div></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch5">
+  <div class="chapter"><div class="num">05</div><div class="k">Глава 5</div><h2>Объекты: список и создание</h2>
+    <p class="lead">Объект — одна работа для одного заказчика: квартира, дом, офис, магазин. Всё, что её касается, хранится внутри.</p></div>
+  <div class="content">
+<div class="annot"><figure class="narrow" style="--w:138mm"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Объекты</u></div><div class="shotwrap"><img src="img/03-projects.jpg" alt=""><i class="m" style="left:64.79%;top:3.09%">1</i><i class="m" style="left:82.29%;top:3.17%">2</i><i class="m" style="left:62.29%;top:8%">3</i><i class="m" style="left:23.17%;top:13.89%">4</i><i class="m" style="left:18.06%;top:43.74%">5</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Поиск</b> по названию, адресу и клиенту.</span></li><li><b class="n">2</b><span><span class="ui">Фильтры</span> — оставить объекты нужного статуса или менеджера.</span></li><li><b class="n">3</b><span><span class="ui">+ Новый объект</span> — создать объект.</span></li><li><b class="n">4</b><span>Вкладка <span class="ui">Покрытие</span> — карта домов (глава 11).</span></li><li><b class="n">5</b><span><b>Карточка объекта:</b> статус, клиент, нагрузка, смета, менеджер.</span></li></ul></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Как создать объект</h3>
+    <div class="duo">
+      <ol class="steps"><li>Нажмите <span class="ui">+ Новый объект</span>.</li><li>Выберите <b>направление</b>: электромонтаж или сети и слаботочка.</li><li>Впишите <b>название</b> так, чтобы его легко найти: «2-комн. квартира, ул. Ленина 15».</li><li><b>Адрес</b> начните вводить — программа подскажет дома из базы. Новостройки нет? <span class="ui">Нарисовать здание на карте</span>.</li><li>Выберите <b>шаблон</b>, <b>уровень комплектации</b> и <b>клиента</b> (из списка или новый).</li><li><span class="ui">Создать и рассчитать</span> — помещения и точки подставятся из шаблона, всё посчитается.</li></ol>
+      <figure class="slim"><div class="frame"><img src="img/04-new-object.jpg" alt=""></div><figcaption><b>Окно «Новый объект».</b></figcaption></figure>
+    </div>
+    <table><thead><tr><th style="width:46mm">Поле</th><th>Что выбрать</th></tr></thead><tbody><tr><td class="k">Шаблон · жилые</td><td>Студия, 1-, 2-, 3-комнатная, частный дом.</td></tr><tr><td class="k">Шаблон · коммерческие</td><td>Офис, магазин, кафе / ресторан, склад / производство.</td></tr><tr><td class="k">Шаблон · сети</td><td>Офис, магазин, склад, квартира, частный дом, серверная.</td></tr><tr><td class="k">Уровень комплектации</td><td><b>Бюджет</b>, <b>Средний</b> или <b>Люкс</b> — какой класс материалов закладывать. Можно поменять позже.</td></tr><tr><td class="k">Геоточка</td><td>Необязательно. Широту и долготу можно вставить из карт одной строкой.</td></tr><tr><td class="k">Амортизация</td><td>Добавляет к смете процент от стоимости работ на износ инструмента.</td></tr></tbody></table>
+    <h3>Статусы</h3>
+    <div class="statuses">
+      <div><b><span class="dot" style="background:#6b7972"></span>Черновик</b><span>расчёт ещё правится</span></div>
+      <div><b><span class="dot" style="background:#c08a00"></span>В работе</b><span>бригада на объекте</span></div>
+      <div><b><span class="dot" style="background:#58706a"></span>Смета</b><span>обсуждаем с заказчиком</span></div>
+      <div><b><span class="dot" style="background:#b0631e"></span>На проверке</b><span>монтажник сдал, менеджер проверяет</span></div>
+      <div><b><span class="dot" style="background:#2f6f8a"></span>Подготовка документов</b><span>готовим договор</span></div>
+      <div><b><span class="dot" style="background:#0f766e"></span>Завершён</b><span>работа принята</span></div>
+      <div><b><span class="dot" style="background:#3a5fa8"></span>В ожидании</b><span>подписано, ждём старта</span></div>
+      <div><b><span class="dot" style="background:#b8c3be"></span>Архив</b><span>убран из работы, не удалён</span></div>
+    </div>
+    <div class="note warn"><svg><use href="#i-warn"/></svg><p><b class="t">Подпись документов</b>«В ожидании» и «В работе» ставятся только после подписания документов. Менеджер отмечает это в <span class="path">Параметры → Документы</span>.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch6">
+  <div class="chapter"><div class="num">06</div><div class="k">Глава 6</div><h2>Карточка объекта</h2>
+    <p class="lead">Здесь основная работа: что смонтировать, из чего и за сколько.</p></div>
+  <div class="content">
+<div class="annot"><figure class="narrow" style="--w:138mm"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Объекты › 2-комн. квартира, ул. Ленина 15</u></div><div class="shotwrap"><img src="img/05-object-rooms.jpg" alt=""><i class="m" style="left:60.31%;top:9.17%">1</i><i class="m" style="left:74.89%;top:9.34%">2</i><i class="m" style="left:84.23%;top:9.34%">3</i><i class="m" style="left:17.08%;top:19.9%">4</i><i class="m" style="left:17.08%;top:30.84%">5</i><i class="m" style="left:25.17%;top:39.07%">6</i><i class="m" style="left:33.26%;top:45.78%">7</i><i class="m" style="left:33.26%;top:39.3%">8</i><i class="m" style="left:63.3%;top:39.3%">9</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Статус объекта</b> — меняется здесь.</span></li><li><b class="n">2</b><span><span class="ui">Пересчитать</span> — обновить кабель, щит, работы и смету.</span></li><li><b class="n">3</b><span><span class="ui">Параметры</span> — клиент, менеджер, уровень, подпись, амортизация. Рядом <span class="ui">⋯</span>: бригада и удаление.</span></li><li><b class="n">4</b><span><b>Итоги:</b> смета, работы, материалы, уровень комплектации.</span></li><li><b class="n">5</b><span><b>Вкладки:</b> План, Комнаты, Материалы, Работы, Фотоотчёт, Документы, Смета, Схемы.</span></li><li><b class="n">6</b><span>Помещения и кнопка <span class="ui">+ Комната</span>. Метка «на плане» — помещение нарисовано на плане.</span></li><li><b class="n">7</b><span><b>Добавить точку:</b> розетка, освещение, выключатель, техника, RJ-45.</span></li><li><b class="n">8</b><span><b>Точки помещения:</b> мощность, количество, метры кабеля — правятся прямо в таблице.</span></li><li><b class="n">9</b><span><b>Нагрузка, щиток, кабельный журнал</b> — коротко, со ссылками на подробности.</span></li></ul></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Помещения и точки</h3>
+    <div class="duo">
+      <div><ol class="steps"><li>Удобнее всего рисовать объект на <b>Плане</b> (глава 7): помещения и точки сами появятся здесь, а длины кабеля возьмутся из трасс.</li><li>Без плана — выберите помещение слева или добавьте <span class="ui">+ Комната</span>, точки добавляйте кнопками над таблицей.</li><li>Правьте числа прямо в строке; крестик справа удаляет точку.</li><li>Нажмите <span class="ui">Пересчитать</span>.</li></ol></div>
+      <figure class=""><div class="frame"><img src="img/06-object-params.jpg" alt=""></div><figcaption><b>Раскрытые «Параметры»:</b> клиент, менеджер, уровень, документы, амортизация.</figcaption></figure>
+    </div>
+    <h3>Материалы и щиток</h3>
+    <figure class=""><div class="frame"><img src="img/08-object-materials.jpg" alt=""></div><figcaption><b>Материалы → Состав щитка.</b> Обозначения QF/QD совпадают с бирками в кабельном журнале.</figcaption></figure>
+    <div class="cards two"><div class="card"><div class="ic"><svg><use href="#i-bolt"/></svg></div><b>Щит собирается сам</b><span>Ввод, противопожарное УЗО ввода (не меньше вводного автомата, 100 мА), реле напряжения, автоматы и дифавтоматы линий.</span></div><div class="card"><div class="ic"><svg><use href="#i-house"/></svg></div><b>Освещение</b><span>Все светильники этажа идут одной линией. Больше 1,5 кВт — линия делится на две.</span></div><div class="card"><div class="ic"><svg><use href="#i-box"/></svg></div><b>Расходники и клеммы</b><span>Гофра и коробки — <span class="ui">Авто: гофра и коробки</span>. WAGO, шины N/PE, НШВИ — отдельным разделом.</span></div><div class="card"><div class="ic"><svg><use href="#i-calc"/></svg></div><b>Своё</b><span>В любой раздел можно добавить позицию из каталога: <span class="ui">+ Позиция</span>. После ручных правок автоподбор список не затирает.</span></div></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<div class="annot"><figure class="narrow" style="--w:138mm"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Материалы → Кабельный журнал</u></div><div class="shotwrap"><img src="img/09-object-cables.jpg" alt=""><i class="m" style="left:18.3%;top:17.5%">1</i><i class="m" style="left:22.4%;top:17.5%">2</i><i class="m" style="left:27.6%;top:17.5%">3</i><i class="m" style="left:37.5%;top:13.2%">4</i><i class="m" style="left:71.3%;top:17.5%">5</i><i class="m" style="left:90.6%;top:17.5%">6</i><i class="m" style="left:79.2%;top:2.2%">7</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Бирка</b> — номер линии на кабеле.</span></li><li><b class="n">2</b><span><b>Автомат или порт</b> — тот же номер на схеме щита.</span></li><li><b class="n">3</b><span><b>Кабель</b> — марку и сечение можно сменить.</span></li><li><b class="n">4</b><span><b>Группы:</b> силовые линии, освещение, слаботочка.</span></li><li><b class="n">5</b><span><b>РК</b> — коробки, через которые идёт линия.</span></li><li><b class="n">6</b><span><b>Трасса</b> — потолок, пол или стена.</span></li><li><b class="n">7</b><span><span class="ui">PDF журнала</span> — распечатать для бригады.</span></li></ul></div>
+    <div class="note warn"><svg><use href="#i-warn"/></svg><p><b class="t">Значок «!» у кабеля</b>Ток линии близок к пределу сечения или автомат больше допустимого. Наведите мышь — увидите пояснение; поменяйте сечение или автомат и пересчитайте.</p></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Работы и смета</h3>
+    <p>Работы считаются сами по точкам и кабелю. Поменяли объём или цену — список стал <b>ручным</b>, пересчёт его не тронет. Вернуть автоматику — <span class="ui">Авторасчёт</span>. Новая работа из прайса — <span class="ui">+ Работа</span>.</p>
+    <div class="duo"><figure class=""><div class="frame"><img src="img/10-object-works.jpg" alt=""></div><figcaption><b>Работы</b> по объекту.</figcaption></figure><figure class=""><div class="frame"><img src="img/11-object-estimate.jpg" alt=""></div><figcaption><b>Смета:</b> разделы с количеством, ценой и суммой.</figcaption></figure></div>
+    <div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Бригада</b>Монтажник видит объект, только если он в бригаде: <span class="ui">⋯</span> → <span class="ui">Состав бригады</span>, отметьте галочками и сохраните.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch7">
+  <div class="chapter"><div class="num">07</div><div class="k">Глава 7</div><h2>План объекта</h2>
+    <p class="lead">Нарисуйте помещения и поставьте точки на стены — программа сама проложит кабель от щита, расставит распаечные коробки и посчитает метры.</p></div>
+  <div class="content">
+<div class="annot"><figure class="narrow" style="--w:146mm"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Объекты › Квартира › План</u></div><div class="shotwrap"><img src="img/07-plan.jpg" alt=""><i class="m" style="left:17.08%;top:16.85%">1</i><i class="m" style="left:17.57%;top:21.01%">2</i><i class="m" style="left:27.21%;top:21.01%">3</i><i class="m" style="left:45.06%;top:21.01%">4</i><i class="m" style="left:82.55%;top:25.16%">5</i><i class="m" style="left:46.19%;top:50.49%">6</i><i class="m" style="left:75.83%;top:30.16%">7</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Этажи.</b> <span class="ui">+ Этаж</span> добавляет следующий.</span></li><li><b class="n">2</b><span><b>Выбор</b> (Esc), <b>прямоугольное</b> и <b>произвольное</b> помещение.</span></li><li><b class="n">3</b><span><span class="ui">Дверь</span>, <span class="ui">Окно</span>, <span class="ui">Проём</span> — нажмите на стену. <span class="ui">Стояк</span> связывает этажи.</span></li><li><b class="n">4</b><span><b>Точки:</b> розетки, выключатели, светильники, щит, техника, RJ-45, камеры, Wi-Fi, СКУД.</span></li><li><b class="n">5</b><span>Шаг назад / вперёд, <span class="ui">Трассы</span> — показать кабели и коробки, ⤢ — во весь экран.</span></li><li><b class="n">6</b><span><b>Помещение</b> — тяните углы, кружок в середине стены добавляет угол.</span></li><li><b class="n">7</b><span><b>Свойства</b> выбранного и сводка трасс: метры кабеля, число линий и коробок.</span></li></ul></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Как нарисовать объект</h3>
+    <div class="duo">
+      <div><ol class="steps"><li>Помещение по размерам: впишите ширину и длину справа и нажмите <span class="ui">Добавить</span>. Оно встанет рядом с остальными — перетащите на место, стены прилипнут.</li><li>Сложная форма — инструмент произвольного помещения: щёлкайте углы, <span class="ui">Замкнуть</span> завершает контур.</li><li>Двери и окна: выберите инструмент и нажмите на стену. Ширину и высоту поправьте справа.</li><li>Точку выберите на панели и нажмите на стену — значок прилипнет. Высоту и отступы от углов задайте справа. Светильники и Wi-Fi ставятся на потолок.</li><li>Всё, что на плане, само попадает в таблицу «Комнаты» и в расчёт.</li></ol></div>
+      <div><div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Длины из плана</b>Кабель каждой точки считается по трассе от щита. Длину отдельной точки можно поправить в «Комнатах» — тогда она пересчитается.</p></div><div class="note warn"><svg><use href="#i-warn"/></svg><p><b class="t">Двое правят один план</b>Программа предупредит о конфликте версий. Нажмите <span class="ui">Загрузить свежую</span> и повторите правку.</p></div></div>
+    </div>
+    <h3>Трассы и коробки</h3>
+    <div class="duo">
+      <div class="annot"><figure class="narrow" style="--w:100%"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Трасса линии освещения</u></div><div class="shotwrap"><img src="img/07c-plan-route.jpg" alt=""><i class="m" style="left:75.9%;top:30.25%">1</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Трасса линии:</b> кабель линии в метрах и её коробки. <span class="ui">+ Точка трассы</span> — изгиб, через который кабель обязан пройти; <span class="ui">Коробку на место</span> — вернуть коробку туда, где её поставила программа.</span></li></ul></div>
+      <div>
+        <p>Нажмите <span class="ui">Трассы</span>, затем точку или коробку — линия подсветится от щита до последней точки. Ромбики на трассе и коробки можно перетаскивать; длины пересчитываются после сохранения.</p>
+        <p>Коробки (РК-1, РК-2…) ставятся по одной на помещение для каждой линии. Их номера видны в кабельном журнале и на схеме расключения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Несколько этажей</h3>
+    <div class="duo wide-left">
+      <div class="annot"><figure class="narrow" style="--w:100%"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Этаж 2 · стояк</u></div><div class="shotwrap"><img src="img/07d-plan-floor2.jpg" alt=""><i class="m" style="left:32.51%;top:45.5%">1</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Стояк</b> — поставьте его на каждом этаже в одном месте. Кабели и витая пара со второго этажа идут к щиту или шкафу через стояк.</span></li></ul></div>
+      <div><ol class="steps"><li><span class="ui">+ Этаж</span> — новый этаж; высоту пола и потолка задайте справа.</li><li>Инструмент <span class="ui">Стояк</span> — нажмите в месте шахты на каждом этаже.</li><li>Щит или шкаф ставится на одном этаже — линии других этажей пойдут через стояк.</li></ol></div>
+    </div>
+    <div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">На телефоне</b>План удобно размечать прямо на объекте с телефона — глава 17.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch8">
+  <div class="chapter"><div class="num">08</div><div class="k">Глава 8</div><h2>Документы и схемы</h2>
+    <p class="lead">Документы собираются из данных объекта и настроек компании за пару секунд. Переносить в Word ничего не нужно.</p></div>
+  <div class="content">
+<div class="cards two"><div class="card"><div class="ic"><svg><use href="#i-doc"/></svg></div><b>Меню «Документы»</b><span>Предварительное КП · Смета (детальная) · Договор · Акт · Фото с объекта</span></div><div class="card"><div class="ic"><svg><use href="#i-flow"/></svg></div><b>Меню «Схемы»</b><span>РД по ГОСТ · Схема щита · Расключение коробок · Кабельный журнал. У сетевых объектов — РД сети связи, Шкафы и кроссировка, Схема слаботочного щита.</span></div></div><ol class="steps"><li>Выберите документ в меню <span class="ui">Документы</span> или <span class="ui">Схемы</span> — превью PDF откроется прямо на странице.</li><li>Что-то поменяли в объекте — нажмите <span class="ui">Обновить</span> над превью.</li><li><span class="ui">Печать</span> или <span class="ui">Скачать PDF</span> — и отправляйте заказчику.</li></ol>
+    <div class="duo"><figure class=""><div class="frame"><img src="img/12-object-kp.jpg" alt=""></div><figcaption><b>КП</b> — шапка и логотип из настроек компании.</figcaption></figure><figure class=""><div class="frame"><img src="img/13-object-contract.jpg" alt=""></div><figcaption><b>Договор подряда</b> с реквизитами обеих сторон.</figcaption></figure></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<figure class=""><div class="frame"><img src="img/14-object-scheme.jpg" alt=""></div><figcaption><b>Схема щита</b> с бирками линий.</figcaption></figure>
+    <div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Условия договора</b>Аванс, срок работ, гарантия и срок действия КП — в <span class="path">Настройки → Компания → Условия по умолчанию</span>.</p></div><div class="note warn"><svg><use href="#i-warn"/></svg><p><b class="t">Монтажнику</b>КП, смета, договор и акт не показываются — только схемы, кабельный журнал и фото.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch9">
+  <div class="chapter"><div class="num">09</div><div class="k">Глава 9</div><h2>Рабочая документация по ГОСТ</h2>
+    <p class="lead">Из плана, трасс и щита программа собирает альбом рабочей документации: титул, общие данные, планы, схемы, журнал и спецификацию.</p></div>
+  <div class="content">
+<div class="annot"><figure class="narrow" style="--w:138mm"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Схемы › РД электрика (ГОСТ)</u></div><div class="shotwrap"><img src="img/15-gost-eom.jpg" alt=""><i class="m" style="left:18.4%;top:47.41%">1</i><i class="m" style="left:76.94%;top:41.02%">2</i><i class="m" style="left:88.83%;top:41.02%">3</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Шифр комплекта.</b> Пусто — подставится номер объекта, например ОБ19.ЭОМ.</span></li><li><b class="n">2</b><span><span class="ui">Скачать DXF</span> — для AutoCAD: каждый лист на своей вкладке, масштаб 1:1 мм.</span></li><li><b class="n">3</b><span><span class="ui">Скачать PDF</span> — для печати и согласования.</span></li></ul></div><table><thead><tr><th style="width:40mm">Комплект</th><th>Что внутри</th></tr></thead><tbody><tr><td class="k">ЭОМ — электрика</td><td>Титул; общие данные с ведомостями и указаниями; планы по этажам с трассами и коробками; однолинейная схема щита; распаечные коробки; кабельный журнал; спецификация.</td></tr><tr><td class="k">СС — сети связи</td><td>Титул; общие данные; структурная схема; планы этажей с линиями СКС, видео, Wi-Fi и СКУД; фасады шкафов; кроссировка; кабельный журнал; спецификация.</td></tr></tbody></table>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<figure class=""><div class="frame"><img src="img/15b-gost-ss.jpg" alt=""></div><figcaption><b>РД сети связи</b> офиса на двух этажах — 17 листов.</figcaption></figure>
+    <div class="note warn"><svg><use href="#i-warn"/></svg><p><b class="t">Шрифт ГОСТ</b>Чертежи оформляются шрифтом ISOCPEUR. Загрузите его один раз в <span class="path">Настройки → Компания → Шрифт чертежей ГОСТ</span> (файл из папки Fonts AutoCAD). Без него PDF собирается черновым шрифтом.</p></div><div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Шифр</b>Шифры ЭОМ и СС одного объекта связаны: укажите основу, например «АБВ.12», — получите АБВ.12.ЭОМ и АБВ.12.СС.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch10">
+  <div class="chapter"><div class="num">10</div><div class="k">Глава 10</div><h2>Сетевые объекты и шкафы</h2>
+    <p class="lead">Второе направление — слаботочка: СКС, Wi-Fi, видеонаблюдение, СКУД. Выбирается при создании объекта.</p></div>
+  <div class="content">
+<figure class=""><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Офис «Ромашка»</u></div><img src="img/17-object-network.jpg" alt=""></div><figcaption><b>Сетевой объект:</b> свои кнопки точек — RJ-45, IP-камера, Wi-Fi, дверь СКУД.</figcaption></figure><div class="cards"><div class="card"><div class="ic"><svg><use href="#i-net"/></svg></div><b>Витая пара</b><span>Каждая линия идёт к ближайшему шкафу по трассам плана; в журнале линии слаботочные.</span></div><div class="card"><div class="ic"><svg><use href="#i-bolt"/></svg></div><b>Питание PoE</b><span>Мощность камер, точек Wi-Fi и СКУД учитывается в нагрузке объекта и при выборе коммутаторов.</span></div><div class="card"><div class="ic"><svg><use href="#i-users"/></svg></div><b>Отдельная бригада?</b><span>Ограничьте роль направлением «Сети» — она будет видеть только сетевые объекты.</span></div></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Шкафы и кроссировка</h3>
+    <figure class=""><div class="frame"><img src="img/18-racks.jpg" alt=""></div><figcaption><b><span class="path">Схемы → Шкафы и кроссировка</span>:</b> фасад шкафа по юнитам и его состав.</figcaption></figure>
+    <ol class="steps"><li>Поставьте на плане точку «Шкаф» в серверной — или несколько шкафов, если объект большой.</li><li>Программа подберёт типоразмер шкафа, патч-панели, органайзеры, коммутаторы по числу портов и PoE, роутер и видеорегистратор.</li><li>Обозначение, типоразмер и состав можно поправить вручную. Смета и РД сети связи берут тот же состав.</li></ol>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch11">
+  <div class="chapter"><div class="num">11</div><div class="k">Глава 11</div><h2>Покрытие на карте</h2>
+    <p class="lead">Карта домов вашего региона: где вы уже работали, где работаете сейчас и где есть потенциальные заказчики. Хранится на вашем сервере.</p></div>
+  <div class="content">
+    <p>Откройте <span class="path">Объекты → Покрытие</span>, выберите регион и город.</p>
+<div class="annot">
+    <figure><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Объекты › Покрытие › Ставрополь</u></div><div class="shotwrap"><img src="img/19-coverage-map.jpg" alt=""><i class="m" style="left:19.78%;top:11.12%">1</i><i class="m" style="left:37.28%;top:11.12%">2</i><i class="m up" style="left:63.12%;top:11.12%">3</i><i class="m up" style="left:75.08%;top:11.12%">4</i><i class="m" style="left:18.06%;top:15.99%">5</i><i class="m down" style="left:63.26%;top:15.99%">6</i></div></div></figure>
+    <ul class="legend">
+      <li><b class="n">1</b><span><b>Город</b> — переключение между городами региона.</span></li>
+      <li><b class="n">2</b><span><b>Поиск</b> по улице, номеру дома, контакту.</span></li>
+      <li><b class="n">3</b><span><span class="ui">Изменить покрытие</span> — перерисовать контур дома.</span></li>
+      <li><b class="n">4</b><span><span class="ui">+ Объект</span> — добавить дом или участок.</span></li>
+      <li><b class="n">5</b><span><b>Легенда статусов:</b> <span class="dot" style="background:#22a35a"></span>выполнен, <span class="dot" style="background:#e5a50a"></span>в работе, <span class="dot" style="background:#3b82f6"></span>потенциальный, <span class="dot" style="background:#9aa5a0"></span>без работ.</span></li>
+      <li><b class="n">6</b><span><b>Тип здания:</b> частные, многоквартирные, коммерческие.</span></li>
+    </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="content">
+    <div class="duo">
+      <div>
+        <h3 style="margin-top:0">Добавить дом или участок</h3>
+        <ol class="steps">
+          <li>Нажмите <span class="ui">+ Объект</span>.</li>
+          <li>Кликните по зданию — программа возьмёт его контур. Стройка? Обведите участок кликами по углам; клик по первой точке замыкает контур.</li>
+          <li><span class="ui">Далее: адрес</span> — заполните адрес, название, тип, статус и контакт.</li>
+          <li><span class="ui">Создать объект</span>.</li>
+        </ol>
+        <h3>Карточка дома</h3>
+        <ul>
+          <li><span class="ui">Редактировать</span> — поменять данные.</li>
+          <li><span class="ui">+ Прикрепить файл</span> — фото, документы, планы.</li>
+          <li><span class="ui">+ Сметы и схемы из Александрии</span> — приложить КП, смету, схемы из объекта программаа или просто связать их.</li>
+        </ul>
+        <div class="note warn"><svg><use href="#i-warn"/></svg><p><b class="t">Новый регион</b>Добавляет администратор: карту готовит разработчик, её загружают кнопкой <span class="ui">+ Регион</span>.</p></div>
+      </div>
+      <figure><div class="frame"><img src="img/19b-coverage-object.jpg" alt=""></div><figcaption><b>Карточка дома:</b> тип, статус, контакт, дата работ, заметки и файлы.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch12">
+  <div class="chapter"><div class="num">12</div><div class="k">Глава 12</div><h2>Каталог, прайс, поставщики</h2>
+    <p class="lead">Отсюда берутся все цены в сметах. Поменяли цену здесь — новые и пересчитанные сметы считаются по ней.</p></div>
+  <div class="content">
+<div class="duo wide-left"><figure class=""><div class="frame"><img src="img/21-catalog.jpg" alt=""></div><figcaption><b>Каталог материалов:</b> папки слева, позиции с ценой справа.</figcaption></figure>
+      <div><ol class="steps"><li>Найдите позицию поиском по названию, бренду или артикулу.</li><li><span class="ui">+ Материал</span> — папка, название, единица, цена; бренд и артикул по желанию.</li><li><span class="ui">+ Папка</span> — свой раздел каталога.</li><li>Менять цены по умолчанию может директор; монтажник каталог не видит.</li></ol></div>
+    </div>
+    <div class="duo"><figure class=""><div class="frame"><img src="img/22-works-price.jpg" alt=""></div><figcaption><b>Прайс работ</b> — стоимость монтажа для смет.</figcaption></figure><figure class=""><div class="frame"><img src="img/23-handbook.jpg" alt=""></div><figcaption><b>Справочник</b> — нормы ПУЭ, СП и ГОСТ коротко.</figcaption></figure></div>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Автообновление цен у поставщиков</h3>
+    <div class="duo wide-left"><figure class=""><div class="frame"><img src="img/29-settings-suppliers.jpg" alt=""></div><figcaption><span class="path">Настройки → Поставщики и цены</span>.</figcaption></figure>
+      <div><ol class="steps"><li><span class="ui">+ Добавить поставщика</span> — сайт и, если нужно, логин для цен со скидкой. Пароль хранится на вашем сервере в зашифрованном виде.</li><li>Программа находит товары по артикулу и обновляет цены каталога по расписанию: каждый день, раз в неделю или раз в месяц.</li><li><b>Какую цену брать:</b> самую низкую или по приоритету поставщиков.</li><li><span class="ui">Сверить сейчас</span> — обновить немедленно. <span class="ui">Товары</span> — что найдено у поставщика.</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch13">
+  <div class="chapter"><div class="num">13</div><div class="k">Глава 13</div><h2>Клиенты и чаты</h2>
+    <p class="lead">База заказчиков и переписка команды — без сторонних мессенджеров.</p></div>
+  <div class="content">
+<div class="duo wide-left"><figure class=""><div class="frame"><img src="img/20-clients.jpg" alt=""></div><figcaption><b>Клиенты</b> с числом объектов.</figcaption></figure>
+      <div><ol class="steps"><li><span class="ui">+ Клиент</span> — человек или компания с реквизитами и подписантом для договора.</li><li>Клиента можно создать прямо в окне нового объекта.</li><li>Удаление клиента не удаляет объекты — они остаются без привязки.</li></ol></div>
+    </div>
+    <h3>Чаты</h3>
+    <div class="annot"><figure class="narrow" style="--w:128mm"><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Чаты</u></div><div class="shotwrap"><img src="img/24-chats.jpg" alt=""><i class="m" style="left:18.13%;top:18.29%">1</i></div></div></figure><ul class="legend"><li><b class="n">1</b><span><b>Диалоги.</b> <span class="ui">+ Диалог</span> — выбрать коллегу. Видно «Прочитано».</span></li></ul></div><div class="cards two"><div class="card"><div class="ic"><svg><use href="#i-house"/></svg></div><b>Объект в сообщении</b><span><span class="ui">Прикрепить объект…</span> — ссылка на карточку прямо в переписке.</span></div><div class="card"><div class="ic"><svg><use href="#i-chat"/></svg></div><b>Уведомления</b><span>Монтажник сдал объект — менеджер получает сообщение в чате.</span></div></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch14">
+  <div class="chapter"><div class="num">14</div><div class="k">Глава 14</div><h2>Сотрудники и роли</h2>
+    <p class="lead">Для директора и системного администратора: учётные записи команды и права, собранные галочками.</p></div>
+  <div class="content">
+<figure class=""><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Пользователи</u></div><img src="img/25-users.jpg" alt=""></div><figcaption><b>Сотрудники:</b> роль меняется прямо в таблице, <span class="ui">QR для входа</span> — вход в приложение без пароля, <span class="ui">Сделать менеджером</span> — повысить монтажника.</figcaption></figure>
+    <h3>Добавить сотрудника</h3>
+    <ol class="steps"><li><span class="ui">+ Пользователь</span>.</li><li>Логин, стартовый пароль, имя, телефон, email.</li><li>Роль.</li><li><span class="ui">Создать</span> — передайте сотруднику адрес программы, логин и пароль. При первом входе он задаст свой пароль.</li></ol>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<h3 style="margin-top:0">Роли и права</h3>
+    <div class="duo"><figure class=""><div class="frame"><img src="img/26-roles.jpg" alt=""></div><figcaption><b>Роли и права:</b> карточки ролей, <span class="ui">+ Роль</span> — своя роль.</figcaption></figure><figure class=""><div class="frame"><img src="img/27-role-editor.jpg" alt=""></div><figcaption><b>Редактор роли:</b> права по группам и направление работ.</figcaption></figure></div><table><thead><tr><th style="width:46mm">Группа</th><th>Права</th></tr></thead><tbody><tr><td class="k">Объекты</td><td>все или свои, создавать, расчёт, удалять, цены, документы, бригада</td></tr><tr><td class="k">Клиенты</td><td>видеть всех, изменять, удалять</td></tr><tr><td class="k">Каталог и прайс</td><td>видеть с ценами, изменять</td></tr><tr><td class="k">Покрытие</td><td>все дома и контакты, изменять, удалять, регионы</td></tr><tr><td class="k">Задачи</td><td>создавать и назначать</td></tr><tr><td class="k">Администрирование</td><td>сотрудники, роли, настройки, обновления</td></tr></tbody></table><div class="note warn"><svg><use href="#i-warn"/></svg><p><b class="t">Регулярная смена пароля</b>Включается в <span class="path">Настройки → Компания → Безопасность</span>: раз в месяц, квартал и т. п. Сотрудник получит запрос нового пароля, повторить старый нельзя.</p></div><div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Директор неприкосновенен</b>У директора всегда все права, его роль не редактируется. Системный администратор не может сделать себя директором.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch15">
+  <div class="chapter"><div class="num">15</div><div class="k">Глава 15</div><h2>Настройки</h2>
+    <p class="lead">Разделы слева. Каждый видит только свои: монтажник — профиль и помощь, директор — всё.</p></div>
+  <div class="content">
+<figure class=""><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Настройки › Компания</u></div><img src="img/29-settings-company.jpg" alt=""></div><figcaption><span class="path">Настройки → Компания</span>: название, логотип для документов, шрифт ГОСТ, реквизиты.</figcaption></figure><table><thead><tr><th style="width:46mm">Раздел</th><th>Что там</th></tr></thead><tbody><tr><td class="k">Профиль</td><td>Имя, телефон, email, аватар.</td></tr><tr><td class="k">Компания</td><td>Название, логотип, шрифт чертежей ГОСТ, реквизиты, банк, условия договора, безопасность (смена пароля).</td></tr><tr><td class="k">Смета</td><td>Валюта, НДС, ставка за точку, наценка на материалы.</td></tr><tr><td class="k">Поставщики и цены</td><td>Автообновление цен каталога (глава 12).</td></tr><tr><td class="k">Сроки этапов</td><td>Дни на каждый этап — по ним создаются задачи.</td></tr><tr><td class="k">Регионы покрытия</td><td>Карта и адреса нового региона для «Покрытия».</td></tr><tr><td class="k">Обслуживание и обновления</td><td>Режим техобслуживания, проверка и установка новой версии.</td></tr><tr><td class="k">Помощь</td><td>Подсказки по разделам, это руководство, связь с разработчиком.</td></tr></tbody></table>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<div class="duo"><figure class=""><div class="frame"><img src="img/29-settings-estimate.jpg" alt=""></div><figcaption><b>Смета:</b> валюта, НДС, ставка, наценка.</figcaption></figure><figure class=""><div class="frame"><img src="img/29-settings-crm.jpg" alt=""></div><figcaption><b>Сроки этапов</b> в днях.</figcaption></figure></div>
+    <div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Не забудьте сохранить</b>После изменений внизу появляется панель <span class="ui">Сохранить</span> / <span class="ui">Отменить</span>. Логотип и шрифт сохраняются сразу после загрузки.</p></div>
+    <h3>Как обновить программу</h3>
+    <div class="duo wide-left"><ol class="steps"><li><span class="path">Настройки → Обслуживание и обновления</span> → <span class="ui">Проверить</span>.</li><li>Есть новая версия — появятся список изменений и кнопка <span class="ui">Установить</span>.</li><li>Обновление идёт несколько минут. Не закрывайте вкладку; программа может на минуту пропасть — это нормально.</li></ol><figure class=""><div class="frame"><img src="img/29-settings-system.jpg" alt=""></div><figcaption><b>Обслуживание и обновления.</b></figcaption></figure></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch16">
+  <div class="chapter"><div class="num">16</div><div class="k">Глава 16</div><h2>Памятка монтажнику</h2>
+    <p class="lead">Вы видите только объекты, куда вас поставил менеджер, и не видите цен. Всё нужное для работы — под рукой.</p></div>
+  <div class="content">
+<figure class=""><div class="frame"><div class="bar"><i></i><i></i><i></i><u>Объекты › Квартира</u></div><img src="img/31-installer-object.jpg" alt=""></div><figcaption><b>Объект глазами монтажника:</b> помещения, точки и кабель без денег; <span class="ui">Сдать на проверку</span> — справа вверху.</figcaption></figure>
+    <h3>Порядок работы на объекте</h3>
+    <ol class="steps"><li>Откройте объект в <span class="path">Объекты</span>: посмотрите план, помещения и точки.</li><li>Откройте или распечатайте <span class="path">Схемы</span>: схему щита, расключение коробок и кабельный журнал. Бирки в журнале = номера автоматов на схеме.</li><li><span class="path">Фотоотчёт</span>: нажмите точку на плане или в списке и добавьте фото. Щит снимается отдельно.</li><li>Всё готово — <span class="ui">Сдать на проверку</span>. Статус станет «На проверке», менеджер получит сообщение.</li></ol>
+  </div>
+</section>
+<section class="sheet">
+  <div class="content">
+<figure class=""><div class="frame"><img src="img/30-photo-report.jpg" alt=""></div><figcaption><b>Фотоотчёт по точкам плана.</b> Сверху видно, сколько точек ещё без фото; <span class="ui">PDF отчёта</span> — для заказчика.</figcaption></figure><div class="note tip"><svg><use href="#i-tip"/></svg><p><b class="t">Вопрос по объекту</b>Пишите менеджеру в «Чаты» и прикрепляйте объект — сразу будет понятно, о чём речь.</p></div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch17">
+  <div class="chapter"><div class="num">17</div><div class="k">Глава 17</div><h2>Телефон</h2>
+    <p class="lead">Программа открывается в браузере телефона, экран сам перестраивается. План можно размечать прямо на замере.</p></div>
+  <div class="content">
+<div class="phone-row">
+      <figure><div class="phone"><img src="img/33-mobile-object.jpg" alt=""></div><figcaption><b>Объект</b> на телефоне.</figcaption></figure>
+      <figure><div class="phone"><img src="img/34-mobile-plan.jpg" alt=""></div><figcaption><b>План:</b> точка поставлена, свойства снизу.</figcaption></figure>
+      <div>
+        <h3 style="margin-top:0">Точки на замере</h3>
+        <ol class="steps"><li>Откройте объект → вкладка <b>План</b>. Панель инструментов листается пальцем вбок.</li><li>Выберите точку, например розетку, и коснитесь стены. Слева вверху видно, какой инструмент включён; касание по нему — вернуться к выбору.</li><li>Снизу откроются свойства: вид, мощность, высота от пола, отступы от углов. × — закрыть.</li><li>Сохраняется само. Вернувшись в офис, откройте объект на компьютере — всё уже посчитано.</li></ol>
+        <p style="font-size:12.5px;color:var(--muted)">Меню на телефоне — кнопка ≡ слева вверху. Добавьте адрес программы на главный экран — откроется как приложение.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet chapter-sheet" id="ch18">
+  <div class="chapter"><div class="num">18</div><div class="k">Глава 18</div><h2>Вопросы и словарь</h2>
+    <p class="lead">Если что-то не получается — скорее всего, ответ здесь.</p></div>
+  <div class="content">
+<div class="faq"><div><b>Не вижу раздел или кнопку</b><span>У роли нет этого права. Директор добавит галочку в <span class="path">Сотрудники → Роли и права</span>.</span></div><div><b>Поменял точки, а смета старая</b><span><span class="ui">Пересчитать</span>. Если работы правились вручную — <span class="ui">Авторасчёт</span> во вкладке «Работы».</span></div><div><b>Не ставится «В работе»</b><span>Сначала отметьте документы подписанными: <span class="path">Параметры → Документы</span>.</span></div><div><b>В документах не те реквизиты</b><span>Заполните <span class="path">Настройки → Компания</span>, сохраните и нажмите <span class="ui">Обновить</span> над превью.</span></div><div><b>Монтажник не видит объект</b><span>Включите его в бригаду: <span class="ui">⋯</span> → <span class="ui">Состав бригады</span>.</span></div><div><b>Кабель на плане идёт странно</b><span>Выберите линию и добавьте <span class="ui">+ Точка трассы</span> там, где кабель должен пройти, или перетащите коробку.</span></div><div><b>PDF чертежей не тем шрифтом</b><span>Загрузите ISOCPEUR в <span class="path">Настройки → Компания</span>.</span></div><div><b>Программа не открывается</b><span>Проверьте сеть и VPN. Если идёт обновление — подождите несколько минут. Иначе — к администратору.</span></div></div><h3>Словарь</h3><div class="gloss"><div><b>Объект</b> — одна работа для одного заказчика.</div><div><b>Точка</b> — розетка, светильник, техника, RJ-45, камера.</div><div><b>План</b> — помещения, стены и точки объекта по этажам.</div><div><b>Трасса</b> — путь кабеля от щита до точек.</div><div><b>РК</b> — распределительная (распаечная) коробка.</div><div><b>Стояк</b> — вертикальный проход кабелей между этажами.</div><div><b>Бирка</b> — номер линии = автомат на схеме.</div><div><b>Щиток</b> — корпус, ввод, УЗО, автоматы.</div><div><b>РД</b> — рабочая документация: альбом чертежей по ГОСТ.</div><div><b>Шифр</b> — обозначение комплекта РД, например ОБ19.ЭОМ.</div><div><b>DXF</b> — формат чертежей для AutoCAD.</div><div><b>КП</b> — коммерческое предложение.</div><div><b>Шаблон</b> — готовый набор помещений и точек.</div><div><b>Уровень</b> — Бюджет, Средний или Люкс.</div><div><b>Бригада</b> — монтажники, которым открыт объект.</div><div><b>Роль</b> — набор прав сотрудника.</div></div><div class="author">
+      <div><b>Alexandria</b> — свободная программа с открытым кодом. Нашли ошибку, есть идея или нужна помощь с установкой — напишите автору.</div>
+      <div class="author-links"><a href="https://t.me/marshall033">Telegram · t.me/marshall033</a><a href="https://github.com/marshall-033">GitHub · github.com/marshall-033</a></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

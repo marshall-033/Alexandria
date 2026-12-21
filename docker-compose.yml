@@ -1,0 +1,67 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: prorabot
+      # Задайте свой пароль в .env (POSTGRES_PASSWORD). Значение по умолчанию оставлено только
+      # для совместимости со старыми установками: база наружу не публикуется.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prorabot}
+      POSTGRES_DB: prorabot
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prorabot"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://prorabot:${POSTGRES_PASSWORD:-prorabot}@postgres:5432/prorabot
+      UPLOAD_DIR: /uploads
+      APP_TZ: ${APP_TZ:-Europe/Moscow}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      REQUIRE_SECURE_SECRET: ${REQUIRE_SECURE_SECRET:-true}
+      MAPS_CATALOG_URL: ${MAPS_CATALOG_URL:-}
+      UPDATE_CHANNEL_URL: ${UPDATE_CHANNEL_URL:-}
+      UPDATE_GIT_URL: ${UPDATE_GIT_URL:-}
+      UPDATE_GIT_TOKEN: ${UPDATE_GIT_TOKEN:-}
+      UPDATE_GIT_REF: ${UPDATE_GIT_REF:-main}
+      ENABLE_SELF_UPDATE: ${ENABLE_SELF_UPDATE:-false}
+      INSTALL_ROOT: ${INSTALL_ROOT:-/install}
+      # Браузер для сверки цен на сложных сайтах (сервис pricebot, профиль "browser")
+      PRICEBOT_URL: ${PRICEBOT_URL:-http://pricebot:8090}
+      PRICEBOT_TOKEN: ${PRICEBOT_TOKEN:-${SECRET_KEY:-change-me-in-production}}
+    volumes:
+      - uploads_data:/uploads
+    expose:
+      - "8000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    # Порт снаружи задаётся в deploy/docker-compose.override.yml (APP_PORT)
+
+  # Необязательный: headless-браузер для сайтов поставщиков, которые не отдают цены без JavaScript.
+  # Включить: docker compose --profile browser up -d
+  pricebot:
+    build: ./pricebot
+    restart: unless-stopped
+    profiles: ["browser"]
+    environment:
+      PRICEBOT_TOKEN: ${PRICEBOT_TOKEN:-${SECRET_KEY:-change-me-in-production}}
+    expose:
+      - "8090"
+    shm_size: "512m"
+
+volumes:
+  postgres_data:
+  uploads_data:

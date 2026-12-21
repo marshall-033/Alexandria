@@ -1,0 +1,212 @@
+/* Редактор плана объекта */
+.plan-editor { display: flex; flex-direction: column; gap: 10px; --plan-accent: var(--accent); }
+
+.plan-floors { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.plan-floor {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 5px 14px; font-size: 0.82rem; cursor: pointer;
+}
+.plan-floor.active { border-color: var(--accent); color: var(--accent); }
+.plan-floor-add { color: var(--muted); border-style: dashed; }
+.plan-save { margin-left: auto; font-size: 0.78rem; color: var(--muted); }
+.plan-save-saved { color: var(--green); }
+.plan-save-error, .plan-save-conflict { color: var(--red); }
+
+.plan-toolbar {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.plan-tool-group { display: flex; gap: 4px; align-items: center; padding-right: 8px; border-right: 1px solid var(--border); }
+.plan-tool-group:last-child { border-right: 0; }
+.plan-tool-right { margin-left: auto; }
+.plan-palette { flex-wrap: wrap; }
+.plan-tool {
+  min-width: 36px; height: 36px; padding: 0 10px; border-radius: 9px;
+  border: 1px solid transparent; background: transparent; color: var(--text);
+  font-size: 0.8rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.plan-tool:hover:not(:disabled) { background: var(--surface2); }
+.plan-tool.active { border-color: var(--accent); color: var(--accent); background: var(--gold-ring-inner); }
+.plan-tool:disabled { opacity: 0.35; cursor: default; }
+.plan-tool-glyph { font-size: 1.05rem; line-height: 1; }
+.plan-symbol-icon { width: 24px; height: 24px; overflow: visible; }
+
+.plan-message {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px;
+  background: var(--surface2); border: 1px solid var(--border); font-size: 0.84rem;
+}
+.plan-message span { flex: 1; }
+.plan-message-conflict { border-color: var(--red); }
+.plan-message-close { background: none; border: 0; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
+
+.plan-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 10px; }
+.plan-canvas {
+  position: relative; height: min(68vh, 760px); min-height: 380px;
+  border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface);
+}
+.plan-svg { display: block; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.plan-svg.plan-tool-rect, .plan-svg.plan-tool-poly, .plan-svg.plan-tool-point,
+.plan-svg.plan-tool-door, .plan-svg.plan-tool-window, .plan-svg.plan-tool-opening { cursor: crosshair; }
+.plan-grid-line { fill: none; stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.55; }
+
+.plan-room { fill: color-mix(in srgb, var(--surface2) 60%, var(--surface)); stroke: none; cursor: pointer; }
+.plan-room:hover { fill: var(--surface2); }
+.plan-room.selected { fill: var(--accent); fill-opacity: 0.12; }
+.plan-wall { fill: none; stroke: var(--text); stroke-opacity: 0.82; stroke-linejoin: miter; pointer-events: none; }
+.plan-room-label text { fill: var(--text); font-weight: 600; }
+.plan-room-label .plan-muted { fill: var(--muted); font-weight: 400; }
+
+.plan-opening { cursor: pointer; }
+.plan-opening-gap { stroke: color-mix(in srgb, var(--surface2) 60%, var(--surface)); stroke-linecap: butt; }
+.plan-hit-line { stroke: transparent; stroke-linecap: butt; }
+.plan-door-leaf, .plan-window-line { stroke: var(--text); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.plan-door-swing { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.plan-opening.selected .plan-door-leaf, .plan-opening.selected .plan-window-line,
+.plan-opening.selected .plan-door-swing { stroke: var(--accent); }
+
+.plan-point { color: var(--accent); cursor: pointer; }
+.plan-point.net { color: #2a9d90; }
+.plan-hit { fill: transparent; }
+
+.plan-vertex-handle { fill: var(--surface); stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; cursor: move; }
+.plan-mid-handle { fill: var(--accent); fill-opacity: 0.35; stroke: none; cursor: copy; }
+
+.plan-dim line { stroke: var(--muted); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.plan-dim-text { fill: var(--text); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--surface); stroke-linejoin: round; }
+
+.plan-draft { fill: var(--accent); fill-opacity: 0.08; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+polyline.plan-draft { fill: none; }
+.plan-draft-start { fill: var(--accent); }
+.plan-draft-vertex { fill: var(--surface); stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+.plan-len-box {
+  position: absolute; left: 10px; top: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  padding: 8px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft); font-size: 0.82rem; max-width: 520px;
+}
+.plan-len-box input { width: 110px; }
+.plan-len-arrows { display: flex; gap: 4px; }
+.plan-len-arrows button {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface2); color: var(--text); cursor: pointer; font-size: 1rem;
+}
+.plan-len-arrows button:hover { border-color: var(--accent); }
+
+.plan-canvas-hint {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 360px;
+  text-align: center; color: var(--muted); font-size: 0.88rem; pointer-events: none; line-height: 1.45;
+}
+
+.plan-panel {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  max-height: min(68vh, 760px); min-height: 380px; overflow: auto;
+}
+.plan-panel-body { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.plan-panel-body h3 { margin: 0; font-size: 0.95rem; font-weight: 650; }
+.plan-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; color: var(--muted); min-width: 0; }
+.plan-field input, .plan-field select { width: 100%; }
+.plan-field-input { display: flex; align-items: center; gap: 6px; }
+.plan-field-input em { font-style: normal; color: var(--muted); font-size: 0.75rem; min-width: 18px; }
+.plan-field.bad input { border-color: var(--red); }
+.plan-field small { color: var(--red); }
+.plan-field small.plan-field-hint { color: var(--muted); }
+.plan-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.plan-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 0; }
+.plan-facts div { background: var(--surface2); border-radius: 9px; padding: 6px 8px; }
+.plan-facts dt { font-size: 0.7rem; color: var(--muted); }
+.plan-facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.plan-walls-list { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.78rem; color: var(--muted); }
+.plan-panel-hint { margin: 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+.plan-quick-room { display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem; }
+.plan-quick-room small { color: var(--muted); }
+.plan-quick-row { display: flex; align-items: center; gap: 6px; }
+.plan-quick-row input { width: 64px; }
+.plan-room-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.plan-room-list button {
+  width: 100%; display: flex; justify-content: space-between; gap: 8px; padding: 7px 10px;
+  border-radius: 9px; border: 1px solid var(--border); background: transparent; color: var(--text); cursor: pointer; font-size: 0.84rem;
+}
+.plan-room-list button:hover { border-color: var(--accent); }
+.plan-room-list em { font-style: normal; color: var(--muted); }
+
+.plan-empty-state { padding: 40px; text-align: center; color: var(--muted); display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+/* подпись выбранного инструмента (на телефоне подсказок при наведении нет) */
+.plan-tool-chip {
+  position: absolute; top: 8px; left: 8px; z-index: 3; max-width: calc(100% - 16px);
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent); color: var(--accent);
+  font-size: 0.78rem; text-align: left; cursor: pointer; backdrop-filter: blur(4px);
+}
+.plan-tool-chip span { margin-left: 4px; opacity: 0.8; }
+.plan-sheet-close { display: none; }
+
+@media (max-width: 900px) {
+  .plan-body { grid-template-columns: 1fr; }
+  /* план — почти на весь экран, инструменты прилипают сверху одной строкой */
+  .plan-canvas { height: calc(100dvh - 210px); min-height: 320px; }
+  .plan-toolbar {
+    position: sticky; top: 0; z-index: 6; flex-wrap: nowrap; overflow-x: auto;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 2px; padding: 4px;
+  }
+  .plan-toolbar::-webkit-scrollbar { display: none; }
+  .plan-tool-group { flex: none; border-right: 1px solid var(--border); padding-right: 4px; gap: 2px; }
+  .plan-palette { flex-wrap: nowrap; }
+  .plan-tool-right { margin-left: 0; }
+  .plan-tool { min-width: 40px; height: 40px; }
+  .plan-panel { max-height: none; min-height: 0; }
+  /* выбранная точка/комната: свойства выезжают снизу, план остаётся видно */
+  .plan-panel.plan-panel-sel {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    max-height: 52dvh; overflow-y: auto; border-radius: 16px 16px 0 0;
+    border-bottom: 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .plan-panel-sel .plan-sheet-close {
+    display: block; position: sticky; top: 0; margin: 0 0 -36px auto; z-index: 2;
+    width: 36px; height: 36px; border: 0; background: none; color: var(--muted); font-size: 1.5rem; cursor: pointer;
+  }
+}
+
+
+/* ── трассы кабеля ── */
+.plan-tool.plan-tool-text { width: auto; padding: 0 10px; font-size: 0.78rem; font-weight: 600; }
+.plan-route { fill: none; stroke: #e0a92b; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: none; opacity: 0.75; }
+.plan-route.net { stroke: #3fb6a8; stroke-dasharray: 0.12 0.08; }
+.plan-route.hot { opacity: 1; }
+.plan-route.dim { opacity: 0.22; }
+.plan-route-info { font-size: 0.8rem; padding: 8px 10px; border-radius: var(--radius-sm); background: var(--surface2); border: 1px solid var(--border); margin: 0; }
+.plan-route-info.warn { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+.plan-routes-summary { border-bottom: 1px solid var(--border); }
+.plan-summary-row { display: flex; justify-content: space-between; gap: 8px; font-size: 0.84rem; }
+.plan-summary-row b { font-variant-numeric: tabular-nums; }
+.plan-muted-note { margin: 0; font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+
+.plan-jbox rect { fill: var(--surface); stroke: #e0a92b; }
+.plan-jbox text { fill: #e0a92b; font-weight: 700; paint-order: stroke; stroke: var(--bg); }
+.plan-jbox.hot rect { fill: #e0a92b; }
+.plan-jbox.dim { opacity: 0.3; }
+.plan-jbox, .plan-via, .plan-riser { cursor: grab; }
+.plan-jbox.manual rect { stroke-dasharray: none; stroke: #f5c451; }
+.plan-jbox.selected rect { stroke: #fff; }
+.plan-via path { fill: var(--bg); stroke: #e0a92b; }
+.plan-via.hot path { fill: #e0a92b; }
+.plan-via.selected path { stroke: #fff; }
+.plan-via.dim { opacity: 0.35; }
+.plan-via text { fill: #e0a92b; font-weight: 700; paint-order: stroke; stroke: var(--bg); pointer-events: none; }
+.plan-riser circle { fill: color-mix(in srgb, var(--surface) 80%, #5fb0c9); stroke: #5fb0c9; }
+.plan-riser path { stroke: #5fb0c9; fill: none; }
+.plan-riser text { fill: #5fb0c9; font-weight: 600; paint-order: stroke; stroke: var(--bg); pointer-events: none; }
+.plan-riser.selected circle { stroke: #fff; }
+.plan-svg.plan-tool-riser, .plan-svg.plan-tool-via { cursor: crosshair; }
+.plan-route-edit { border-top: 1px solid var(--border); }
+.plan-route-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+/* фотоотчёт: отметка состояния у точки */
+.plan-rep circle { stroke: var(--surface); }
+.plan-rep-none circle { fill: var(--surface); stroke: var(--muted); stroke-dasharray: 0; }
+.plan-rep-pending circle, .plan-rep-fixed circle { fill: #3b82f6; }
+.plan-rep-ok circle { fill: #16a34a; }
+.plan-rep-rework circle { fill: #dc2626; }
+.plan-rep-mark { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+.plan-rep-text { fill: #fff; font-weight: 800; }

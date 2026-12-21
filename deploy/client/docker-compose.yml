@@ -1,0 +1,63 @@
+# Alexandria — клиентский стек.
+# На сервере клиента: ТОЛЬКО этот файл + .env. Без git, без исходников.
+#
+#   docker compose --env-file .env up -d
+#
+# Каталог регионов и обновления берутся из публичного GitHub-репозитория Alexandria
+# (MAPS_CATALOG_URL / UPDATE_CHANNEL_URL / образы BACKEND_IMAGE, FRONTEND_IMAGE).
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: prorabot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}
+      POSTGRES_DB: prorabot
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prorabot"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    image: ${BACKEND_IMAGE:?задайте BACKEND_IMAGE в .env}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://prorabot:${POSTGRES_PASSWORD}@postgres:5432/prorabot
+      UPLOAD_DIR: /uploads
+      SECRET_KEY: ${SECRET_KEY:?задайте SECRET_KEY в .env}
+      REQUIRE_SECURE_SECRET: "true"
+      MAPS_CATALOG_URL: ${MAPS_CATALOG_URL}
+      UPDATE_CHANNEL_URL: ${UPDATE_CHANNEL_URL}
+      UPDATE_REGISTRY_USER: ${UPDATE_REGISTRY_USER:-}
+      UPDATE_REGISTRY_TOKEN: ${UPDATE_REGISTRY_TOKEN:-}
+      ENABLE_SELF_UPDATE: ${ENABLE_SELF_UPDATE:-true}
+      INSTALL_ROOT: /install
+      INSTALL_HOST_PATH: ${INSTALL_HOST_PATH}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    volumes:
+      - uploads_data:/uploads
+      - ${INSTALL_HOST_PATH}:/install
+      - /var/run/docker.sock:/var/run/docker.sock
+    expose:
+      - "8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    image: ${FRONTEND_IMAGE:?задайте FRONTEND_IMAGE в .env}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${APP_PORT:-3080}:80"
+
+volumes:
+  postgres_data:
+  uploads_data:
